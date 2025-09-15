@@ -1,0 +1,35 @@
+#ifndef VALIDADOR_H_
+#define VALIDADOR_H_
+#include <iostream>
+#include <ctype.h>
+#include <cstring>
+
+
+class validador
+{
+public:
+    bool verificastr(const char *valor);
+    bool verificanum(const char *valor);
+    bool validaCarac(const std::string &valida);
+    bool validaVazio(const char *valor);
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#endif

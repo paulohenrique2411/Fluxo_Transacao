@@ -1,0 +1,3 @@
+#Ignora arquivos com essas extensões
+*.log
+*.o
