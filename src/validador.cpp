@@ -47,14 +47,14 @@ bool validador::validaCarac(const string &valida)
     return false;
 }
 
-bool validador::validaVazio(const char* nome){
+bool validador::validaVazio(const char* nome, size_t tam_nome){
 size_t cont = 0;
 size_t contcarac = 0;
 if(nome[0] == ' '){
     cout << "Primeiro caracter nao pode ser vazio.\n";
     return false;
 }
-for (size_t i = 0; i < strlen(nome); i++)
+for (size_t i = 0; i < tam_nome; i++)
 {
     if(nome[i] == ' ') cont++;
     if(!isalpha(nome[i]) && !(nome[i] == ' ')) contcarac++;
@@ -63,7 +63,7 @@ for (size_t i = 0; i < strlen(nome); i++)
 if(contcarac >= 1){
  return true;
 }
-else if (cont == strlen(nome))
+else if (cont == tam_nome)
 {
     cout << "Nome invalido, Contem somente caracter vazio.";
     return false;

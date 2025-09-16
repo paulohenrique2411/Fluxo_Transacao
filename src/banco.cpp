@@ -67,7 +67,7 @@ bool banco::abrir_conta(string nome, string cpf, string senha)
         cout << "Digite o nome do cliente a ser cadastrado: ";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario forneceu um valor maior do que o buffer alocado");
         return false;
-    }else if(!vd.validaVazio(nome.c_str())){
+    }else if(!vd.validaVazio(nome.c_str(),nome.length())){
         Logger::getInstance().log(LogLevel::WARNING, "Usuario forneceu um nome vazio para fazer o cadastro.");
         return false;
     }

@@ -11,7 +11,7 @@ public:
     bool verificastr(const char *valor);
     bool verificanum(const char *valor);
     bool validaCarac(const std::string &valida);
-    bool validaVazio(const char *valor);
+    bool validaVazio(const char *nome, size_t tam_nome);
 };
 
 
