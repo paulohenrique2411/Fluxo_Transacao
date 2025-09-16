@@ -40,15 +40,17 @@ build-and-analyze:
     paths:
       - app
   script:
-    - apt-get update && apt-get install -y libsodium-dev libsqlite3-dev
-    - build-wrapper/build-wrapper-linux-x86-64 --out-dir bw-output g++ -Iinclude src/*.cpp main.cpp -o app -lsodium -lsqlite3
+    - apt-get update && apt-get install -y libsodium-dev libsqlite3-dev lcov gcovr
+    - build-wrapper/build-wrapper-linux-x86-64 --out-dir bw-output g++ -Iinclude src/*.cpp main.cpp -o app -lsodium -lsqlite3 -fprofile-arcs -ftest-coverage
     - |
       sonar-scanner/bin/sonar-scanner \
         -Dsonar.projectKey="projetos333529_fluxo_transacao" \
         -Dsonar.organization="${SONAR_ORGANIZATION}" \
         -Dsonar.host.url="${SONAR_HOST_URL}" \
         -Dsonar.token="${SONAR_TOKEN}" \
-        -Dsonar.cfamily.build-wrapper-output=bw-output
+        -Dsonar.cfamily.build-wrapper-output=bw-output \
+        -Dsonar.cfamily.gcov.reportsPath=. \
+        -Dsonar.coverageReportPaths=coverage.xml
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
