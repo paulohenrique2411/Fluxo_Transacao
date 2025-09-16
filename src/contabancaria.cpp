@@ -48,7 +48,7 @@ void contabancaria::add_historico(long long valor, string tipo, string data_hora
     historico.push_back(t);
 }
 
-void contabancaria::nova_conta(string id_cont, string cpf)
+void contabancaria::nova_conta(const string& id_cont,const string& cpf)
 {
     id_conta = cpf;
     numero_conta = id_cont;
