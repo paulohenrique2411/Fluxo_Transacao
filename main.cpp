@@ -8,11 +8,11 @@ using namespace std;
 
 int main()
 {
-    banco meu_banco;
+    banco meu_banco(std::cout);
 
-    interfaceUsuario ui(meu_banco);    
+    interfaceUsuario ui(meu_banco, std::cin, std::cout);    
 
     ui.executar();
-    
+
     return 0;
 }

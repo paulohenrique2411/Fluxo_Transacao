@@ -14,6 +14,7 @@
 class banco_db
 {
 private:
+    std::ostream& out_;
     sqlite3 *db;
     const char* TIPO_ENVIO = "-TRANSFERENCIA";
     const char* TIPO_RECEBIDO = "+TRANSFERENCIA_RECEBIDA";
@@ -22,7 +23,7 @@ private:
     std::string erro;
 public:
 
-    banco_db();
+    banco_db(std::ostream& out);
 
     void finaliza();
 

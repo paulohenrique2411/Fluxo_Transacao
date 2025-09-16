@@ -62,20 +62,20 @@ void contabancaria::addConta(string id_cont, string cpf, long long saldo)
     saldo_em_centavos.fetch_add(saldo);
 }
 
-void contabancaria::getHistorico()
+void contabancaria::getHistorico(std::ostream& out_)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada de consulta historico da conta apontada.");
     lock_guard<mutex> lock(mtx_historico);
-    cout << "--------------------------\n";
-    cout << " HISTORICO DE TRANSACOES  \n";
+    out_ << "--------------------------\n";
+    out_ << " HISTORICO DE TRANSACOES  \n";
     for (auto &his : historico)
     {
-        cout << "--------------------------\n";
-        cout << "Origem: " << his.id_origem << endl;
-        cout << "Data e hora: " << his.data_hora << endl;
-        cout << "tipo: " << his.tipo << endl;
-        cout << "valor: " << his.valor << endl;
-        cout << "--------------------------\n";
+        out_ << "--------------------------\n";
+        out_ << "Origem: " << his.id_origem << endl;
+        out_ << "Data e hora: " << his.data_hora << endl;
+        out_ << "tipo: " << his.tipo << endl;
+        out_ << "valor: " << his.valor << endl;
+        out_ << "--------------------------\n";
     }
 }
 

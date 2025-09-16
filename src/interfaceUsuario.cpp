@@ -2,7 +2,7 @@
 
 using namespace std;
 
-interfaceUsuario::interfaceUsuario(banco &b) : banco_ref_(b) {}
+interfaceUsuario::interfaceUsuario(banco &b,istream& in, ostream& out) : banco_ref_(b), in_(in), out_(out), validador_(out) {}
 
 void interfaceUsuario::executar()
 {
@@ -12,11 +12,11 @@ void interfaceUsuario::executar()
         exibirMenu();
         
         
-        if (!(cin >> opc))
+        if (!(in_ >> opc))
         {
             Logger::getInstance().log(LogLevel::WARNING, "Usuario forneceu uma entrada invalida " + opc);
-            cin.clear();
-            cin.ignore(10000,'\n');
+            in_.clear();
+            in_.ignore(10000,'\n');
             opc = 0;
             continue;
         }else{
@@ -64,19 +64,19 @@ string interfaceUsuario::fluxoDeLogin()
 
     while (true)
     {
-        cout << "Digite o seu CPF:";
-        cin >> cpf;
+        out_ << "Digite o seu CPF:";
+        in_ >> cpf;
         if (!validador_.verificanum(cpf.c_str()))
         {
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "O CPF não pode conter letras, digite novamente:";
+            in_.ignore(numeric_limits<streamsize>::max(), '\n');
+            out_ << "O CPF não pode conter letras, digite novamente:";
             continue;
         }
         if (!banco_ref_.validaConta(cpf))
         {
             if (cont > 3)
                 return "";
-            cout << "O CPF não foi encontrado, tente outro.";
+            out_ << "O CPF não foi encontrado, tente outro.";
             cont++;
             continue;
         }
@@ -90,9 +90,9 @@ string interfaceUsuario::fluxoDeLogin()
     for (string opc : contas)
     {
 
-        cout << "Numero da conta: " << opc << endl;
-        cout << "Essa é a conta desejada? S/N \n";
-        cin >> choice;
+        out_ << "Numero da conta: " << opc << endl;
+        out_ << "Essa é a conta desejada? S/N \n";
+        in_ >> choice;
         if (tolower(choice) == 's')
         {
             aux = opc;
@@ -101,19 +101,19 @@ string interfaceUsuario::fluxoDeLogin()
     }
     if (aux == "")
     {
-        cout << "Essa conta não existe, tente com outra conta.";
+        out_ << "Essa conta não existe, tente com outra conta.";
         return "";
     }
     if (!banco_ref_.verificaTrava(aux))
         return "";
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "Digite a senha: ";
-    cin >> senha;
+    in_.ignore(numeric_limits<streamsize>::max(), '\n');
+    out_ << "Digite a senha: ";
+    in_ >> senha;
 
     while (!(banco_ref_.login(aux, senha)))
     {
-        cout << "Digite a senha novamente: ";
-        cin >> senha;
+        out_ << "Digite a senha novamente: ";
+        in_ >> senha;
         cont++;
         if (cont == 3)
         {
@@ -128,16 +128,16 @@ string interfaceUsuario::fluxoDeLogin()
 void interfaceUsuario::exibirMenu()
 {
     Logger::getInstance().log(LogLevel::INFO, "Solicitado ao usuario uma entrada");
-    cout << "\n Bem vindo ao Banco\n";
-    cout << "1 - abrir conta \n";
-    cout << "2 - Realizar transferência\n";
-    cout << "3 - consultar saldo\n";
-    cout << "4 - consultar histórico\n";
-    cout << "5 - Depositar\n";
-    cout << "6 - Sacar\n";
-    cout << "7 - Excluir conta \n";
-    cout << "8 - Sair\n";
-    cout << "\n\n Digite a opcao:";
+    out_ << "\n Bem vindo ao Banco\n";
+    out_ << "1 - abrir conta \n";
+    out_ << "2 - Realizar transferência\n";
+    out_ << "3 - consultar saldo\n";
+    out_ << "4 - consultar histórico\n";
+    out_ << "5 - Depositar\n";
+    out_ << "6 - Sacar\n";
+    out_ << "7 - Excluir conta \n";
+    out_ << "8 - Sair\n";
+    out_ << "\n\n Digite a opcao:";
 }
 
 void interfaceUsuario::processarAberturaConta()
@@ -150,29 +150,29 @@ void interfaceUsuario::processarAberturaConta()
 
     banco_ref_.clear();
     Logger::getInstance().log(LogLevel::INFO, "Usuario selecionou a opcao [1 - abrir conta] ");
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "Digite o nome do cliente a ser cadastrado: ";
-    getline(cin, nome);
-    cout << "Digite o cpf do cliente a ser cadastrado: ";
-    cin >> cpf;
+    in_.ignore(numeric_limits<streamsize>::max(), '\n');
+    out_ << "Digite o nome do cliente a ser cadastrado: ";
+    getline(in_, nome);
+    out_ << "Digite o cpf do cliente a ser cadastrado: ";
+    in_ >> cpf;
 
     if (banco_ref_.validaConta(cpf))
     {
-        cout << "Você já tem uma conta conosco, deseja criar outra?  S/N ";
-        cin >> opc;
+        out_ << "Você já tem uma conta conosco, deseja criar outra?  S/N ";
+        in_ >> opc;
         if (tolower(opc[0]) == 's')
         {
             if (!banco_ref_.verificaNome(cpf, &nome))
             {
-                cout << "Seu CPF esta cadastrado com outro nome: " << nome << endl;
-                cout << "Deseja alterar ou usar o Nome cadastrado? \n";
-                cout << "1 - Alterar \n";
-                cout << "2 - Utilizar nome cadastrado \n";
-                cin >> opc;
+                out_ << "Seu CPF esta cadastrado com outro nome: " << nome << endl;
+                out_ << "Deseja alterar ou usar o Nome cadastrado? \n";
+                out_ << "1 - Alterar \n";
+                out_ << "2 - Utilizar nome cadastrado \n";
+                in_ >> opc;
                 while (opc[0] != '1' && opc[0] != '2')
                 {
-                    cout << "opcao invalida, selecione uma opcao valida. \n";
-                    cin >> opc;
+                    out_ << "opcao invalida, selecione uma opcao valida. \n";
+                    in_ >> opc;
                 }
                 if (opc[0] == '1')
                 {
@@ -185,28 +185,28 @@ void interfaceUsuario::processarAberturaConta()
             return;
         }
     }
-    cout << "Digite a senha: ";
-    cin >> senha;
-    cout << "Digite a senha novamente: ";
-    cin >> senha2;
+    out_ << "Digite a senha: ";
+    in_ >> senha;
+    out_ << "Digite a senha novamente: ";
+    in_ >> senha2;
     while (senha != senha2)
     {
-        cout << "Digite a senha: ";
-        cin >> senha;
-        cout << "Digite a senha novamente: ";
-        cin >> senha2;
+        out_ << "Digite a senha: ";
+        in_ >> senha;
+        out_ << "Digite a senha novamente: ";
+        in_ >> senha2;
         if (senha != senha2)
         {
-            cout << "As senhas são diferentes digite novamente. \n";
+            out_ << "As senhas são diferentes digite novamente. \n";
             break;
         }
     }
 
     banco_ref_.abrir_conta(nome, cpf, senha);
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout << "Pressione enter para continuar...";
-    cin.get();
+    in_.ignore(numeric_limits<streamsize>::max(), '\n');
+    out_ << "Pressione enter para continuar...";
+    in_.get();
 }
 
 void interfaceUsuario::processarTransferencia()
@@ -223,59 +223,59 @@ void interfaceUsuario::processarTransferencia()
     string aux = fluxoDeLogin();
     if (aux == "")
         return;
-    cout << "Digite o numero do cpf da conta de destino: \n";
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cin >> cpf;
+    out_ << "Digite o numero do cpf da conta de destino: \n";
+    in_.ignore(numeric_limits<streamsize>::max(), '\n');
+    in_ >> cpf;
     while (!validador_.verificanum(cpf.c_str()))
     {
-        cout << "O CPF não pode conter letras, digite o nome novamente: ";
+        out_ << "O CPF não pode conter letras, digite o nome novamente: ";
     }
     contas = banco_ref_.consulta_contas(cpf);
 
     if (contas.empty())
     {
-        cout << "Não há um conta cadastrada com esse cpf, tente realizar a transferencia com outro cpf.";
+        out_ << "Não há um conta cadastrada com esse cpf, tente realizar a transferencia com outro cpf.";
         return;
     }
 
     for (string opc : contas)
     {
 
-        cout << "Numero da conta: " << opc << endl;
-        cout << "Essa é a conta desejada? S/N \n";
-        cin >> choice;
+        out_ << "Numero da conta: " << opc << endl;
+        out_ << "Essa é a conta desejada? S/N \n";
+        in_ >> choice;
         if (tolower(choice) == 's')
             aux2 = opc;
     }
 
     if (aux2 == "")
     {
-        cout << "Esse cpf não existe, tente realizar a transferencia com outro cpf.";
+        out_ << "Esse cpf não existe, tente realizar a transferencia com outro cpf.";
         return;
     }
     else if (!(aux2.rfind("Nenhuma", 0)))
     {
-        cout << "E necessario selecionar uma conta \n";
+        out_ << "E necessario selecionar uma conta \n";
         return;
     }
 
-    cout << "Digite o valor a ser transferido: \n";
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cin >> valor;
+    out_ << "Digite o valor a ser transferido: \n";
+    in_.ignore(numeric_limits<streamsize>::max(), '\n');
+    in_ >> valor;
     val = to_string(valor);
 
     while (!(validador_.verificanum(val.c_str())) || !(valor > 0))
     {
         if (!validador_.verificanum(val.c_str()))
         {
-            cout << "O valor de transferencia deve conter somente numero: ";
-            cin >> valor;
+            out_ << "O valor de transferencia deve conter somente numero: ";
+            in_ >> valor;
             string val = to_string(valor);
         }
         else
         {
-            cout << "O valor de transferencia não pode ser R$0, digite outro valor: ";
-            cin >> valor;
+            out_ << "O valor de transferencia não pode ser R$0, digite outro valor: ";
+            in_ >> valor;
             string val = to_string(valor);
         }
     }
@@ -294,7 +294,7 @@ void interfaceUsuario::processarConsultaSaldo()
         return;
     if (!(banco_ref_.consultar_saldo(aux) == -1))
     {
-        cout << "\n Esse é o saldo da conta: " << aux << " - R$" << banco_ref_.consultar_saldo(aux) << endl;
+        out_ << "\n Esse é o saldo da conta: " << aux << " - R$" << banco_ref_.consultar_saldo(aux) << endl;
     }
 }
 
@@ -323,22 +323,22 @@ void interfaceUsuario::processarDeposiar()
     if (aux == "")
         return;
 
-    cout << "Qual valor deseja depositar? ";
-    cin >> valor;
+    out_ << "Qual valor deseja depositar? ";
+    in_ >> valor;
     string val = to_string(valor);
 
     while (!(validador_.verificanum(val.c_str())) || !(valor > 0))
     {
         if (!validador_.verificanum(val.c_str()))
         {
-            cout << "O valor de deposito deve conter somente numero: ";
-            cin >> valor;
+            out_ << "O valor de deposito deve conter somente numero: ";
+            in_ >> valor;
             string val = to_string(valor);
         }
         else
         {
-            cout << "O valor de deposito não pode ser R$0, digite outro valor: ";
-            cin >> valor;
+            out_ << "O valor de deposito não pode ser R$0, digite outro valor: ";
+            in_ >> valor;
             string val = to_string(valor);
         }
     }
@@ -355,24 +355,24 @@ void interfaceUsuario::processarSacar()
     if (aux == "")
         return;
 
-    cout << "Esse e o saldo atual da sua conta: " << aux << " Saldo: R$" << banco_ref_.consultar_saldo(aux) << endl;
+    out_ << "Esse e o saldo atual da sua conta: " << aux << " Saldo: R$" << banco_ref_.consultar_saldo(aux) << endl;
 
-    cout << "Qual o valor que desejas sacar? ";
-    cin >> valor;
+    out_ << "Qual o valor que desejas sacar? ";
+    in_ >> valor;
     string val = to_string(valor);
 
     while (!(validador_.verificanum(val.c_str())) || !(valor > 0))
     {
         if (!validador_.verificanum(val.c_str()))
         {
-            cout << "O valor de saque deve conter somente numero: ";
-            cin >> valor;
+            out_ << "O valor de saque deve conter somente numero: ";
+            in_ >> valor;
             string val = to_string(valor);
         }
         else
         {
-            cout << "O valor de saque não pode ser R$0, digite outro valor: ";
-            cin >> valor;
+            out_ << "O valor de saque não pode ser R$0, digite outro valor: ";
+            in_ >> valor;
             string val = to_string(valor);
         }
     }
@@ -393,14 +393,14 @@ void interfaceUsuario::processarExcluirConta()
         return;
     if (banco_ref_.consultar_saldo(aux) > 0)
     {
-        cout << "Essa conta contém R$" << banco_ref_.consultar_saldo(aux) << " , selecione uma conta de destino para o saldo.\n";
+        out_ << "Essa conta contém R$" << banco_ref_.consultar_saldo(aux) << " , selecione uma conta de destino para o saldo.\n";
 
         while (true)
         {
 
-            cout << "Digite o CPF para transferir o saldo:";
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cin >> cpf;
+            out_ << "Digite o CPF para transferir o saldo:";
+            in_.ignore(numeric_limits<streamsize>::max(), '\n');
+            in_ >> cpf;
             contas = banco_ref_.consulta_contas(cpf);
             if (contas.empty())
                 break;
@@ -408,21 +408,21 @@ void interfaceUsuario::processarExcluirConta()
             for (string opc : contas)
             {
 
-                cout << "Numero da conta: " << opc << endl;
-                cout << "Essa é a conta desejada? S/N \n";
-                cin >> choice;
+                out_ << "Numero da conta: " << opc << endl;
+                out_ << "Essa é a conta desejada? S/N \n";
+                in_ >> choice;
                 if (tolower(choice) == 's')
                     aux2 = opc;
             }
             if (aux2 == "")
             {
-                cout << "Esse cpf não existe, tente com outro cpf.";
+                out_ << "Esse cpf não existe, tente com outro cpf.";
                 break;
             }
 
             if (aux2 == aux)
             {
-                cout << "Não pode transferir para a mesma conta. Escolha outra conta.";
+                out_ << "Não pode transferir para a mesma conta. Escolha outra conta.";
                 continue;
             }
             else

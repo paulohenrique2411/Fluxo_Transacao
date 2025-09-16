@@ -27,7 +27,7 @@ public:
     int get_saldo() const;
     void add_historico(long long valor, std::string tipo, std::string data_hora,std::string id_origem,std::string id_destino);
     void nova_conta(const std::string& id_cont,const std::string& cpf);                
-    void getHistorico();
+    void getHistorico(std::ostream& out_);
     void setIdconta(std::string id);
     void setNumconta(std::string num_conta);
     std::string getIdconta();

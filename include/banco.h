@@ -23,6 +23,7 @@
 class banco
 {
 private:
+    std::ostream& out_;
     std::unordered_map<std::string, std::shared_ptr<contabancaria>> contas;
     std::mutex mtx_contas;
     std::unordered_map<std::string, std::shared_ptr<cliente>> clients;
@@ -32,7 +33,7 @@ private:
     validador vd;
 
 public:
-    banco();
+    banco(std::ostream& out);
     ~banco();
     bool login(std::string id_conta, std::string senha);
     bool abrir_conta(std::string nome, std::string cpf, std::string senha);

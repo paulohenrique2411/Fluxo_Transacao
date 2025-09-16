@@ -2,6 +2,8 @@
 
 using namespace std;
 
+validador::validador(ostream& out): out_(out){}
+
 
 bool validador::verificastr(const char *valor)
 {

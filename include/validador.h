@@ -7,7 +7,10 @@
 
 class validador
 {
+private:
+    std::ostream& out_;
 public:
+    validador(std::ostream& out);
     bool verificastr(const char *valor);
     bool verificanum(const char *valor);
     bool validaCarac(const std::string &valida);

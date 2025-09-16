@@ -11,7 +11,7 @@ Logger::Logger(){
     log_file_.open("banco_app.log", ios::out | ios::app);
     if (!log_file_.is_open())
     {
-        cerr << "ERRO CRITICO: Nao foi possivel abrir o arquivo de log." << endl;
+        //out_ << "ERRO CRITICO: Nao foi possivel abrir o arquivo de log." << endl;
     }
      
 }

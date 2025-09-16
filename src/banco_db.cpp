@@ -2,7 +2,7 @@
 #include "Logger.h"
 using namespace std;
 
-banco_db::banco_db()
+banco_db::banco_db(ostream& out): out_(out)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamda iniciador do banco de dados ");
     int rc = sqlite3_open("meu_banco.db", &db);
@@ -156,9 +156,9 @@ bool banco_db::extracaoDados(std::unordered_map<std::string, std::shared_ptr<con
         const char *id_conta = (const char *)sqlite3_column_text(stmt, 0);
         long long valor = sqlite3_column_int64(stmt, 3);
 
-        cout << "NOME:" << nome << endl;
-        cout << "CPF:" << cpf << endl;
-        cout << "ID_CONTA:" << id_conta << endl;
+        out_ << "NOME:" << nome << endl;
+        out_ << "CPF:" << cpf << endl;
+        out_ << "ID_CONTA:" << id_conta << endl;
 
         contas.emplace(id_conta, make_shared<contabancaria>());
         contas[id_conta]->addConta(id_conta, cpf, valor);
