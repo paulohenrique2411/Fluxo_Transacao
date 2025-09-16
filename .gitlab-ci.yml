@@ -44,7 +44,7 @@ build-and-analyze:
     - build-wrapper/build-wrapper-linux-x86-64 --out-dir bw-output g++ -Iinclude src/*.cpp main.cpp -o app -lsodium -lsqlite3
     - |
       sonar-scanner/bin/sonar-scanner \
-        -Dsonar.projectKey="projetos333529_projeto_cpp" \
+        -Dsonar.projectKey="projetos333529_fluxo_transacao" \
         -Dsonar.organization="${SONAR_ORGANIZATION}" \
         -Dsonar.host.url="${SONAR_HOST_URL}" \
         -Dsonar.token="${SONAR_TOKEN}" \
