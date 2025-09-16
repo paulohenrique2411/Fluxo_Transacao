@@ -8,11 +8,9 @@ variables:
   GIT_DEPTH: "0"
 
 # ---
-
 get-sonar-binaries:
   stage: .pre
   image: gcc:latest
-  # CORRIGIDO: Usando artifacts para garantir que os arquivos sejam passados para o próximo estágio.
   artifacts:
     paths:
       - sonar-scanner/
@@ -20,12 +18,12 @@ get-sonar-binaries:
     expire_in: 1 day
   script:
     - apt-get update && apt-get install -y curl unzip
-    # Download do Sonar Scanner
+    # Baixa e configura o Sonar Scanner
     - curl -sSLo ./sonar-scanner.zip 'https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip'
     - unzip -o sonar-scanner.zip
     - mv sonar-scanner-5.0.1.3006-linux sonar-scanner
-    # Download do Build Wrapper (usando a URL que descobrimos que funciona)
-    - curl -sSLo ./build-wrapper.zip "${SONAR_HOST_URL}/static/cpp/build-wrapper-linux-x86.zip"
+    # Baixa e configura o Build Wrapper (para C/C++)
+    - curl -sSLo ./build-wrapper.zip "https://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip"
     - unzip -o build-wrapper.zip
     - mv build-wrapper-linux-x86 build-wrapper
   rules:
@@ -33,30 +31,19 @@ get-sonar-binaries:
     - if: $CI_COMMIT_BRANCH == "main"
 
 # ---
-
 build-and-analyze:
   stage: build
   image: gcc:latest
-  # Define que este job depende dos artifacts do job anterior.
-  needs:
-    - get-sonar-binaries
-  dependencies:
-    - get-sonar-binaries
-  # Salva o programa compilado para o estágio de teste.
+  needs: [get-sonar-binaries]
+  dependencies: [get-sonar-binaries]
   artifacts:
     paths:
       - app
   script:
-    # ADICIONADO: Instala as bibliotecas necessárias para a compilação.
-    - echo "Instalando dependências de compilação..."
     - apt-get update && apt-get install -y libsodium-dev libsqlite3-dev
-    
-    # Executa a compilação com o build-wrapper.
-    - echo "Compilando o projeto..."
+    # Compila com o build-wrapper
     - build-wrapper/build-wrapper-linux-x86-64 --out-dir bw-output g++ -Iinclude src/*.cpp main.cpp -o app -lsodium -lsqlite3
-    
-    # CORRIGIDO: Comando do sonar-scanner com todos os parâmetros necessários.
-    - echo "Executando a análise do SonarCloud..."
+    # Executa o sonar-scanner (SonarCloud)
     - sonar-scanner/bin/sonar-scanner \
         -Dsonar.projectKey="projetos333529_projeto_cpp" \
         -Dsonar.organization="${SONAR_ORGANIZATION}" \
@@ -68,18 +55,13 @@ build-and-analyze:
     - if: $CI_COMMIT_BRANCH == "main"
 
 # ---
-
 test-job:
   stage: test
   image: gcc:latest
-  needs:
-    - build-and-analyze
-  dependencies:
-    - build-and-analyze
+  needs: [build-and-analyze]
+  dependencies: [build-and-analyze]
   script:
-    - echo "Instalando dependências de execução..."
     - apt-get update && apt-get install -y libsodium23 libsqlite3-0
-    - echo "Executando o programa compilado..."
     - ./app
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
