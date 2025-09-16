@@ -6,11 +6,11 @@ interfaceUsuario::interfaceUsuario(banco &b) : banco_ref_(b) {}
 
 void interfaceUsuario::executar()
 {
-    string opc = "8";
+    string opc;
     do
     {
         exibirMenu();
-        //cin >> opc;
+        cin >> opc;
         Logger::getInstance().log(LogLevel::INFO, "Usuario forneceu uma entrada: " + opc);
 
         if (!validador_.verificanum(opc.c_str()))
