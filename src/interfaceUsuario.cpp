@@ -6,20 +6,20 @@ interfaceUsuario::interfaceUsuario(banco &b) : banco_ref_(b) {}
 
 void interfaceUsuario::executar()
 {
-    string opc;
+    int opc;
     do
     {
         exibirMenu();
-        cin >> opc;
-        Logger::getInstance().log(LogLevel::INFO, "Usuario forneceu uma entrada: " + opc);
 
-        if (!validador_.verificanum(opc.c_str()))
+        if (!(cin >> opc))
         {
             Logger::getInstance().log(LogLevel::WARNING, "Usuario forneceu uma entrada invalida " + opc);
-            opc = "0";
+            opc = 0;
+        }else{
+            Logger::getInstance().log(LogLevel::INFO, "Usuario forneceu uma entrada: " + opc);
         }
 
-        switch (atoi(opc.c_str()))
+        switch (opc)
         {
         case 1:
             processarAberturaConta();
@@ -46,7 +46,7 @@ void interfaceUsuario::executar()
             break;
         }
 
-    } while (opc != "8");
+    } while (opc != 8);
 }
 
 string interfaceUsuario::fluxoDeLogin()
