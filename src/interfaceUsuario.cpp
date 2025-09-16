@@ -10,11 +10,15 @@ void interfaceUsuario::executar()
     do
     {
         exibirMenu();
-
+        
+        
         if (!(cin >> opc))
         {
             Logger::getInstance().log(LogLevel::WARNING, "Usuario forneceu uma entrada invalida " + opc);
+            cin.clear();
+            cin.ignore(10000,'\n');
             opc = 0;
+            continue;
         }else{
             Logger::getInstance().log(LogLevel::INFO, "Usuario forneceu uma entrada: " + opc);
         }
