@@ -10,15 +10,13 @@ banco::banco()
 std::string banco::gerar_id_robusto()
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para criar id_conta aleatorio ");
-    // 1. Uma fonte de aleatoriedade real do sistema (se disponível)
-    std::random_device rd;
-    // 2. Um gerador de números de alta qualidade, semeado pelo random_device
-    std::mt19937 gerador(rd());
-    // 3. Uma distribuição que garante números uniformes em um grande intervalo
-    std::uniform_int_distribution<unsigned long long> distribuicao;
+    
+    uint64_t gerador;
+
+    randombytes_buf(&gerador, sizeof(gerador));
 
     // Gera um número aleatório de 64 bits
-    return std::to_string(distribuicao(gerador));
+    return std::to_string(gerador);
 }
 
 bool banco::login(string id_conta, string senha)
