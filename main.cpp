@@ -13,7 +13,7 @@ int main()
     interfaceUsuario ui(meu_banco);    
 
     ui.executar();
-    //teste
+    //tes
 
     meu_banco.closedb();
     return 0;
