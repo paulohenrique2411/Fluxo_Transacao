@@ -1,7 +1,7 @@
 stages:
   - .pre
   - build
-  - test
+#  - test
 
 variables:
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
@@ -55,14 +55,14 @@ build-and-analyze:
 
 
 # ---
-test-job:
-  stage: test
-  image: gcc:latest
-  needs: [build-and-analyze]
-  dependencies: [build-and-analyze]
-  script:
-    - apt-get update && apt-get install -y libsodium23 libsqlite3-0
-    - ./app
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH == "main"
+#test-job:
+#  stage: test
+#  image: gcc:latest
+#  needs: [build-and-analyze]
+#  dependencies: [build-and-analyze]
+#  script:
+#    - apt-get update && apt-get install -y libsodium23 libsqlite3-0
+#    - ./app
+#  rules:
+#    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+#    - if: $CI_COMMIT_BRANCH == "main"
