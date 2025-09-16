@@ -7,7 +7,7 @@
 using namespace std;
 
 TEST(Testeabirconta, abreConta1){
-    banco meu_banco;
+    banco meu_banco(std::cout);
     string nome = "ABA";
     string cpf = "11";
     string senha = "senh@com8caracter";
@@ -15,11 +15,10 @@ TEST(Testeabirconta, abreConta1){
     bool res = meu_banco.abrir_conta(nome, cpf,senha);
 
     ASSERT_EQ(res, true);
-    meu_banco.closedb();
 }
 
 TEST(Testeabirconta, abreConta2){
-    banco meu_banco;
+    banco meu_banco(std::cout);
     string nome = "ABAtwo";
     string cpf = "12";
     string senha = "senh@com8caracter";
@@ -27,11 +26,10 @@ TEST(Testeabirconta, abreConta2){
     bool res = meu_banco.abrir_conta(nome, cpf,senha);
 
     ASSERT_EQ(res, true);
-    meu_banco.closedb();
 }
 
 TEST(Testeabirconta, abreConta3){
-    banco meu_banco;
+    banco meu_banco(std::cout);
     string nome = "ABAthree";
     string cpf = "13";
     string senha = "senh@com8caracter";
@@ -39,7 +37,6 @@ TEST(Testeabirconta, abreConta3){
     bool res = meu_banco.abrir_conta(nome, cpf,senha);
 
     ASSERT_EQ(res, true);
-    meu_banco.closedb();
 }
 
 
