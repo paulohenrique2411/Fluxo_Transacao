@@ -33,6 +33,7 @@ private:
 
 public:
     banco();
+    ~banco();
     bool login(std::string id_conta, std::string senha);
     bool abrir_conta(std::string nome, std::string cpf, std::string senha);
     void realizar_transferencia(const std::string &id_origem, const std::string &id_destino, long long valor);

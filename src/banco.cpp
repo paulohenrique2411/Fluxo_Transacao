@@ -7,6 +7,10 @@ banco::banco()
     db.extracaoDados(contas, clients);
 }
 
+banco::~banco(){
+    closedb();
+}
+
 std::string banco::gerar_id_robusto()
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para criar id_conta aleatorio ");
