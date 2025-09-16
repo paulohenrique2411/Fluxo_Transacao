@@ -31,7 +31,7 @@ run: all
 	./$(TEST_EXECUTABLE)
 
 coverage:
-	gcovr -r $(PWD)/.. ../build/obj/ --xml-pretty -o coverage.xml --gcov-ignore-errors=no_working_dir_found
+	gcovr -r $(PWD)/.. ../build/obj/ --cobertura-pretty -o coverage.xml --gcov-ignore-errors=no_working_dir_found
 
 .PHONY: clean
 clean:
