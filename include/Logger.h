@@ -20,6 +20,7 @@ public:
     static Logger& getInstance();
     void log(LogLevel level, const std::string& message);
 private:
+    struct tm local_time_info;
     Logger();
     ~Logger();
     Logger(const Logger&) = delete;

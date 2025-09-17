@@ -4,7 +4,7 @@ using namespace std;
 
 banco_db::banco_db()
 {
-    Logger::getInstance().log(LogLevel::INFO, "Chamda iniciador do banco de dados ");
+    Logger::getInstance().log(LogLevel::INFO, "Chamada iniciador do banco de dados ");
     int rc = sqlite3_open("meu_banco.db", &db);
     if (rc)
     {
@@ -546,7 +546,8 @@ string banco_db::getData() const
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para obter a data e hora atual (true)");
     time_t timestamp = time(nullptr);
-    struct tm datetime = *localtime_r(&timestamp,nullptr);
+
+    struct tm datetime = *localtime_r(&timestamp,&datetime);
 
     char data_hora[50];
     strftime(data_hora, 50, "%d/%m/%y - %H:%M:%S", &datetime);

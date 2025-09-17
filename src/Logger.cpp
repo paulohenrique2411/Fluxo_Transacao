@@ -30,7 +30,7 @@ void Logger::log(LogLevel level, const string& message){
     auto now = chrono::system_clock::now();
     auto time_t_now = chrono::system_clock::to_time_t(now);
 
-    log_file_ << "[" << put_time(localtime_r(&time_t_now, nullptr), "%Y-%m-%d %H:%M:%S") << "] "
+    log_file_ << "[" << put_time(localtime_r(&time_t_now, &local_time_info), "%Y-%m-%d %H:%M:%S") << "] "
     << "["<< levelToString(level) << "] " << message << endl;
 }
 
