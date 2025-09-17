@@ -43,17 +43,10 @@ build-and-analyze:
       - coverage.xml
   script:
     - set -ex
-    # 1. Instala TODAS as dependências, incluindo gtest, gmock e cmake
-    - apt-get update && apt-get install -y \
-        libsodium-dev \
-        libsqlite3-dev \
-        lcov \
-        gcovr \
-        libgtest-dev \
-        libgmock-dev \
-        cmake
-
-    # 2. Compila e instala o Google Test a partir do código-fonte baixado
+    # CORREÇÃO: Todos os pacotes em uma única linha para evitar erros de formatação
+    - apt-get update && apt-get install -y libsodium-dev libsqlite3-dev lcov gcovr libgtest-dev libgmock-dev cmake
+    
+    # Compila e instala o Google Test a partir do código-fonte baixado
     - echo "Compilando e instalando Google Test..."
     - cd /usr/src/googletest
     - cmake .
@@ -62,13 +55,13 @@ build-and-analyze:
     # Retorna ao diretório do projeto
     - cd "${CI_PROJECT_DIR}"
     
-    # 3. Executa a compilação do seu projeto (que agora encontrará o gtest)
+    # Executa a compilação do seu projeto
     - build-wrapper/build-wrapper-linux-x86-64 --out-dir bw-output make all
     
-    # 4. Executa o alvo 'coverage' do Makefile para rodar os testes e gerar o relatório
+    # Executa o alvo 'coverage' do Makefile para rodar os testes e gerar o relatório
     - make coverage
     
-    # 5. Executa o SonarScanner
+    # Executa o SonarScanner
     - sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="${SONAR_TOKEN}" -Dsonar.cfamily.build-wrapper-output=bw-output -Dsonar.coverageReportPaths=coverage.xml
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
