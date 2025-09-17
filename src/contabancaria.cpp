@@ -3,7 +3,7 @@
 
 using namespace std;
 
-int contabancaria::get_saldo() const
+long long contabancaria::get_saldo() const
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para consultar saldo da conta apontada ");
     return saldo_em_centavos.load();
@@ -34,9 +34,9 @@ bool contabancaria::debitar(long long valor)
     return false;
 }
 
-void contabancaria::add_historico(long long valor, string tipo, string data_hora, string id_origem, string id_destino)
+void contabancaria::add_historico(long long valor,string_view tipo,string_view data_hora,string_view id_origem,string_view id_destino)
 {
-    lock_guard<mutex> lock(mtx_historico);
+    scoped_lock<mutex> lock(mtx_historico);
 
     transacao t;
     t.valor = valor;
@@ -48,14 +48,14 @@ void contabancaria::add_historico(long long valor, string tipo, string data_hora
     historico.push_back(t);
 }
 
-void contabancaria::nova_conta(const string& id_cont,const string& cpf)
+void contabancaria::nova_conta(std::string_view id_cont,std::string_view cpf)
 {
     id_conta = cpf;
     numero_conta = id_cont;
     saldo_em_centavos.fetch_add(10);
 }
 
-void contabancaria::addConta(string id_cont, string cpf, long long saldo)
+void contabancaria::addConta(std::string_view id_cont, std::string_view cpf, long long saldo)
 {
     id_conta = cpf;
     numero_conta = id_cont;
@@ -65,10 +65,10 @@ void contabancaria::addConta(string id_cont, string cpf, long long saldo)
 void contabancaria::getHistorico(std::ostream& out_)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada de consulta historico da conta apontada.");
-    lock_guard<mutex> lock(mtx_historico);
+    scoped_lock<mutex> lock(mtx_historico);
     out_ << "--------------------------\n";
     out_ << " HISTORICO DE TRANSACOES  \n";
-    for (auto &his : historico)
+    for (const auto &his : historico)
     {
         out_ << "--------------------------\n";
         out_ << "Origem: " << his.id_origem << endl;
@@ -79,18 +79,20 @@ void contabancaria::getHistorico(std::ostream& out_)
     }
 }
 
-void contabancaria::setIdconta(string id){
+void contabancaria::setIdconta(std::string_view id){
     id_conta = id;
 }
 
-void contabancaria::setNumconta(string num_conta){
+void contabancaria::setNumconta(std::string_view num_conta){
     numero_conta = num_conta;
 }
 
-string contabancaria::getIdconta(){
+string contabancaria::getIdconta() const
+{
     return id_conta;
 }
 
-string contabancaria::getNumconta(){
+string contabancaria::getNumconta() const
+{
     return numero_conta;
 }

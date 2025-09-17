@@ -3,7 +3,6 @@
 using namespace std;
 
 Logger& Logger::getInstance(){
-    static Logger instance;
     return instance;
 }
 
@@ -23,18 +22,18 @@ Logger::~Logger(){
 }
 
 void Logger::log(LogLevel level, const string& message){
-    lock_guard<mutex> lock(mtx_);
+    scoped_lock<mutex> lock(mtx_);
 
     if(!log_file_.is_open()) return;
 
     auto now = chrono::system_clock::now();
     auto time_t_now = chrono::system_clock::to_time_t(now);
 
-    log_file_ << "[" << put_time(localtime(&time_t_now), "%Y-%m-%d %H:%M:%S") << "] "
+    log_file_ << "[" << put_time(localtime_r(&time_t_now, nullptr), "%Y-%m-%d %H:%M:%S") << "] "
     << "["<< levelToString(level) << "] " << message << endl;
 }
 
-string Logger::levelToString(LogLevel level){
+string Logger::levelToString(LogLevel level) const {
     switch (level)
     {
     case LogLevel::INFO: return "INFO";

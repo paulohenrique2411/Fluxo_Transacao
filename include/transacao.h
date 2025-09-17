@@ -6,7 +6,7 @@
 
 struct transacao
 {
-    double valor;
+    long long valor;
     std::string data_hora;
     std::string tipo;
     std::string id_origem;

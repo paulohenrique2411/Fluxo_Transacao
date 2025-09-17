@@ -2,11 +2,10 @@
 #include "Logger.h"
 using namespace std;
 
-banco_db::banco_db(ostream& out): out_(out)
+banco_db::banco_db()
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamda iniciador do banco de dados ");
     int rc = sqlite3_open("meu_banco.db", &db);
-    //char** errochar;
     if (rc)
     {
         erro = sqlite3_errmsg(db);
@@ -23,7 +22,7 @@ banco_db::banco_db(ostream& out): out_(out)
                           "cpf TEXT NOT NULL,"
                           "saldo INTEGER NOT NULL, senha_hash TEXT NOT NULL);";
 
-    rc = sqlite3_exec(db, command, nullptr, nullptr, NULL);
+    rc = sqlite3_exec(db, command, nullptr, nullptr, nullptr);
 
     if (rc != SQLITE_OK)
     {
@@ -43,7 +42,7 @@ banco_db::banco_db(ostream& out): out_(out)
                             "id_destino TEXT,"
                             "saldo INTEGER NOT NULL);";
 
-    rc = sqlite3_exec(db, command_2, nullptr, nullptr, NULL );
+    rc = sqlite3_exec(db, command_2, nullptr, nullptr, nullptr );
 
     if (rc != SQLITE_OK)
     {
@@ -53,7 +52,7 @@ banco_db::banco_db(ostream& out): out_(out)
     Logger::getInstance().log(LogLevel::INFO, "Banco de dados e Tabelas foram criados com sucesso ");
 }
 
-bool banco_db::addDadosHis(string tipo, string data_hora, string id_origem, string id_destino, long long saldo)
+bool banco_db::addDadosHis(const string& tipo,const string& data_hora,const string& id_origem,const string& id_destino, long long saldo)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para adicionar dados na tabela historico do banco de dados ");
     sqlite3_stmt *stmt;
@@ -61,9 +60,8 @@ bool banco_db::addDadosHis(string tipo, string data_hora, string id_origem, stri
     const char *command = "INSERT INTO historico (tipo,data_hora,id_origem,id_destino,saldo)"
                           "VALUES(?,?,?,?,?);";
 
-    rc = sqlite3_prepare_v2(db, command, -1, &stmt, NULL);
+    rc = sqlite3_prepare_v2(db, command, -1, &stmt, nullptr);
 
-    //                 tipo + "," + data_hora + "," + id_origem + "," + id_destino + "," + to_string(saldo) +
     if (rc != SQLITE_OK)
     {
         erro = sqlite3_errmsg(db);
@@ -90,7 +88,7 @@ bool banco_db::addDadosHis(string tipo, string data_hora, string id_origem, stri
     return true;
 }
 
-bool banco_db::addDadosCont(string id_origem, string nome, string cpf, long long saldo, string hash_senha)
+bool banco_db::addDadosCont(const string& id_origem,const string& nome,const string& cpf, long long saldo,const string& hash_senha)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para adicionar conta no banco de dados. ");
     sqlite3_stmt *stmt;
@@ -98,9 +96,7 @@ bool banco_db::addDadosCont(string id_origem, string nome, string cpf, long long
     const char *command = "INSERT INTO contas (id_conta,nome,cpf,saldo,senha_hash)"
                           "VALUES(?,?,?,?,?);";
 
-    // + id_origem + "," + nome + "," + cpf + "," + to_string(saldo) +
-
-    rc = sqlite3_prepare_v2(db, command, -1, &stmt, NULL);
+    rc = sqlite3_prepare_v2(db, command, -1, &stmt, nullptr);
 
     if (rc != SQLITE_OK)
     {
@@ -140,7 +136,7 @@ bool banco_db::extracaoDados(std::unordered_map<std::string, std::shared_ptr<con
     sqlite3_stmt *stmt;
     int rc;
     const char *command = "SELECT * FROM contas";
-    rc = sqlite3_prepare_v2(db, command, -1, &stmt, NULL);
+    rc = sqlite3_prepare_v2(db, command, -1, &stmt, nullptr);
 
     if (rc != SQLITE_OK)
     {
@@ -151,19 +147,19 @@ bool banco_db::extracaoDados(std::unordered_map<std::string, std::shared_ptr<con
 
     while ((rc = sqlite3_step(stmt)) == SQLITE_ROW)
     {
-        const char *nome = (const char *)sqlite3_column_text(stmt, 1);
-        const char *cpf = (const char *)sqlite3_column_text(stmt, 2);
-        const char *id_conta = (const char *)sqlite3_column_text(stmt, 0);
+        auto nome = (const char *)sqlite3_column_text(stmt, 1);
+        auto cpf = (const char *)sqlite3_column_text(stmt, 2);
+        auto id_conta = (const char *)sqlite3_column_text(stmt, 0);
         long long valor = sqlite3_column_int64(stmt, 3);
 
-        out_ << "NOME:" << nome << endl;
-        out_ << "CPF:" << cpf << endl;
-        out_ << "ID_CONTA:" << id_conta << endl;
+        cout << "NOME:" << nome << endl;
+        cout << "CPF:" << cpf << endl;
+        cout << "ID_CONTA:" << id_conta << endl;
 
-        contas.emplace(id_conta, make_shared<contabancaria>());
+        contas.try_emplace(id_conta, make_shared<contabancaria>());
         contas[id_conta]->addConta(id_conta, cpf, valor);
 
-        clients.emplace(cpf, make_shared<cliente>());
+        clients.try_emplace(cpf, make_shared<cliente>());
         clients[cpf]->addConta(id_conta);
         clients[cpf]->setNome(nome);
     }
@@ -178,7 +174,7 @@ bool banco_db::extracaoDados(std::unordered_map<std::string, std::shared_ptr<con
     }
 
     const char *command_2 = "SELECT * FROM historico";
-    rc = sqlite3_prepare_v2(db, command_2, -1, &stmt, NULL);
+    rc = sqlite3_prepare_v2(db, command_2, -1, &stmt, nullptr);
 
     if (rc != SQLITE_OK)
     {
@@ -189,10 +185,10 @@ bool banco_db::extracaoDados(std::unordered_map<std::string, std::shared_ptr<con
 
     while ((rc = sqlite3_step(stmt)) == SQLITE_ROW)
     {
-        const char *tipo = (const char *)sqlite3_column_text(stmt, 1);
-        const char *data_hora = (const char *)sqlite3_column_text(stmt, 2);
-        const char *id_origem = (const char *)sqlite3_column_text(stmt, 3);
-        const char *id_destino = (const char *)sqlite3_column_text(stmt, 4);
+        auto tipo = (const char *)sqlite3_column_text(stmt, 1);
+        auto data_hora = (const char *)sqlite3_column_text(stmt, 2);
+        auto id_origem = (const char *)sqlite3_column_text(stmt, 3);
+        auto id_destino = (const char *)sqlite3_column_text(stmt, 4);
         long long valor = sqlite3_column_int64(stmt, 5);
 
         if (strcmp(tipo, TIPO_ENVIO) == 0)
@@ -235,27 +231,27 @@ bool banco_db::extracaoDados(std::unordered_map<std::string, std::shared_ptr<con
     return true;
 }
 
-std::string banco_db::getTIPO_ENVIO()
+std::string banco_db::getTIPO_ENVIO() const
 {
     return TIPO_ENVIO;
 }
 
-std::string banco_db::getTIPO_RECEBIDO()
+std::string banco_db::getTIPO_RECEBIDO() const
 {
     return TIPO_RECEBIDO;
 }
 
-string banco_db::getTIPO_SAQUE()
+string banco_db::getTIPO_SAQUE() const
 {
     return TIPO_SAQUE;
 }
 
-string banco_db::getTIPO_DEPOSITO()
+string banco_db::getTIPO_DEPOSITO() const
 {
     return TIPO_DEPOSITO;
 }
 
-bool banco_db::transferencia(std::string id_origem, long long saldo_origem)
+bool banco_db::transferencia(const string& id_origem, long long saldo_origem)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada de transferencia no banco de dados. ");
     sqlite3_stmt *stmt = nullptr;
@@ -263,7 +259,7 @@ bool banco_db::transferencia(std::string id_origem, long long saldo_origem)
 
     const char *command = "UPDATE contas SET saldo = ? WHERE id_conta = ?;";
 
-    rc = sqlite3_prepare_v2(db, command, -1, &stmt, NULL);
+    rc = sqlite3_prepare_v2(db, command, -1, &stmt, nullptr);
     if (rc != SQLITE_OK)
     {
         erro = sqlite3_errmsg(db);
@@ -303,7 +299,7 @@ bool banco_db::transferencia(std::string id_origem, long long saldo_origem)
     return true;
 }
 
-bool banco_db::alteraNome(string cpf, string nome)
+bool banco_db::alteraNome(const string& cpf,const string& nome)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para alterar nome no banco de dados.");
     sqlite3_stmt *stmt = nullptr;
@@ -311,7 +307,7 @@ bool banco_db::alteraNome(string cpf, string nome)
 
     const char *command = "UPDATE contas SET nome = ? WHERE cpf = ?;";
 
-    rc = sqlite3_prepare_v2(db, command, -1, &stmt, NULL);
+    rc = sqlite3_prepare_v2(db, command, -1, &stmt, nullptr);
     if (rc != SQLITE_OK)
     {
         erro = sqlite3_errmsg(db);
@@ -352,14 +348,14 @@ bool banco_db::alteraNome(string cpf, string nome)
     return true;
 }
 
-void banco_db::getHashDB(string id_conta, string *senha_hash)
+void banco_db::getHashDB(const string& id_conta, string *senha_hash)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada consulta de hash no banco de dados ");
     sqlite3_stmt *stmt;
     int rc;
     const char *command = "SELECT senha_hash FROM contas WHERE id_conta = ?;";
 
-    rc = sqlite3_prepare_v2(db, command, -1, &stmt, NULL);
+    rc = sqlite3_prepare_v2(db, command, -1, &stmt, nullptr);
 
     if (rc != SQLITE_OK)
     {
@@ -378,7 +374,7 @@ void banco_db::getHashDB(string id_conta, string *senha_hash)
 
     if ((rc = sqlite3_step(stmt)) == SQLITE_ROW)
     {
-        const char *aux = (const char *)sqlite3_column_text(stmt, 0);
+        auto aux = (const char *)sqlite3_column_text(stmt, 0);
         *senha_hash = aux;
     }
     else if (rc == SQLITE_DONE)
@@ -397,14 +393,14 @@ void banco_db::getHashDB(string id_conta, string *senha_hash)
     sqlite3_finalize(stmt);
 }
 
-bool banco_db::dropconta(string id_conta)
+bool banco_db::dropconta(const string& id_conta)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para excluir conta do banco de dados. ");
     sqlite3_stmt *stmt;
     int rc;
     const char *command = "DELETE FROM contas WHERE id_conta = ?;";
 
-    rc = sqlite3_prepare_v2(db, command, -1, &stmt, NULL);
+    rc = sqlite3_prepare_v2(db, command, -1, &stmt, nullptr);
 
     if (rc != SQLITE_OK)
     {
@@ -434,14 +430,14 @@ bool banco_db::dropconta(string id_conta)
     return true;
 }
 
-bool banco_db::drophistorico(std::string id_conta)
+bool banco_db::drophistorico(const string& id_conta)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para excluir historico do banco de dados");
     sqlite3_stmt *stmt;
     int rc;
     const char *command = "DELETE FROM historico WHERE (id_origem = ? AND tipo = ?) OR (id_destino = ? AND tipo = ?);";
 
-    rc = sqlite3_prepare_v2(db, command, -1, &stmt, NULL);
+    rc = sqlite3_prepare_v2(db, command, -1, &stmt, nullptr);
 
     if (rc != SQLITE_OK)
     {
@@ -496,10 +492,10 @@ bool banco_db::drophistorico(std::string id_conta)
     return true;
 }
 
-bool banco_db::transferenciaAtomica(std::string id_origem, long long valor_origem, std::string id_destino, long long valor_destino, long long valor_transacao)
+bool banco_db::transferenciaAtomica(const std::string& id_origem, long long valor_origem,const std::string& id_destino, long long valor_destino, long long valor_transacao)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada transferencia Atomica no banco de dados ");
-    sqlite3_exec(db, "BEGIN TRANSACTION;", NULL, 0, NULL);
+    sqlite3_exec(db, "BEGIN TRANSACTION;", nullptr, nullptr, nullptr);
 
     bool sucesso1 = transferencia(id_origem, valor_origem);
     bool sucesso2 = transferencia(id_destino, valor_destino);
@@ -509,68 +505,48 @@ bool banco_db::transferenciaAtomica(std::string id_origem, long long valor_orige
     if (sucesso1 && sucesso2 && sucesso3 && sucesso4)
     {
         Logger::getInstance().log(LogLevel::INFO, "Transferencia atomica da conta " + id_origem + " para a conta " + id_destino + "realizada com sucesso. ");
-        sqlite3_exec(db, "COMMIT;", NULL, 0, NULL);
+        sqlite3_exec(db, "COMMIT;", nullptr, nullptr, nullptr);
         return true;
     }
     else
     {
         erro = sqlite3_errmsg(db);
         Logger::getInstance().log(LogLevel::INFO, "Nao foi possivel realizar a transferencia atomica da conta " + id_origem + " a conta " + id_destino + "no banco de dados ERRO SQL:" + erro );
-        sqlite3_exec(db, "ROLLBACK;", NULL, 0, NULL);
+        sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
         return false;
     }
 }
 
-bool banco_db::dropContaAtomica(std::string id_conta, std::string id_destino, long long valor_total)
+bool banco_db::dropContaAtomica(std::string id_conta)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para excluir conta do banco de dados ");
 
-    sqlite3_exec(db, "BEGIN TRANSACTION;", NULL, 0, NULL);
+    sqlite3_exec(db, "BEGIN TRANSACTION;", nullptr, nullptr, nullptr);
 
     bool sucesso2 = dropconta(id_conta);
     bool sucesso3 = drophistorico(id_conta);
 
-    if (valor_total > 0)
-    {
-        Logger::getInstance().log(LogLevel::INFO, "Usuario da conta " + id_conta + " tem saldo disponivel e sera transferido antes da exclusao da conta ");
-        bool sucesso1 = transferencia(id_destino, valor_total);
-
-        if (sucesso1 && sucesso2 && sucesso3)
-        {
-            Logger::getInstance().log(LogLevel::INFO, "Conta " + id_conta + " excluida do banco de dados e valor transferido com sucesso. ");
-            sqlite3_exec(db, "COMMIT;", NULL, 0, NULL);
-            return true;
-        }
-        else
-        {
-            erro = sqlite3_errmsg(db);
-            Logger::getInstance().log(LogLevel::WARNING, "Não foi possivel realizar a exclusao da conta " + id_conta + " no banco de dados ERRO SQL:" + erro );
-            sqlite3_exec(db, "ROLLBACK;", NULL, 0, NULL);
-            return false;
-        }
-    }else{
         Logger::getInstance().log(LogLevel::INFO, "Usuario nao possuia saldo na conta " + id_conta + " a conta sera exluida");
         if (sucesso2 && sucesso3)
         {
             Logger::getInstance().log(LogLevel::INFO, "Conta " + id_conta + " excluida do banco de dados com sucesso.");
-            sqlite3_exec(db, "COMMIT;", NULL, 0, NULL);
+            sqlite3_exec(db, "COMMIT;", nullptr, nullptr, nullptr);
             return true;
         }
         else
         {
             erro = sqlite3_errmsg(db);
             Logger::getInstance().log(LogLevel::WARNING, "Nao foi possivel realizar a exclusao da conta " + id_conta + " no banco de dados ERRO SQL" + erro  );
-            sqlite3_exec(db, "ROLLBACK;", NULL, 0, NULL);
+            sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
             return false;
         }
-    }
 }
 
 string banco_db::getData()
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para obter a data e hora atual (true)");
-    time_t timestamp = time(NULL);
-    struct tm datetime = *localtime(&timestamp);
+    time_t timestamp = time(nullptr);
+    struct tm datetime = *localtime_r(&timestamp,nullptr);
 
     char data_hora[50];
     strftime(data_hora, 50, "%d/%m/%y - %H:%M:%S", &datetime);

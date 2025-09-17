@@ -24,15 +24,15 @@ private:
 public:
     bool debitar(long long valor);
     bool creditar(long long valor);
-    int get_saldo() const;
-    void add_historico(long long valor, std::string tipo, std::string data_hora,std::string id_origem,std::string id_destino);
-    void nova_conta(const std::string& id_cont,const std::string& cpf);                
+    long long get_saldo() const;
+    void add_historico(long long valor,std::string_view tipo,std::string_view data_hora,std::string_view id_origem,std::string_view id_destino);
+    void nova_conta(std::string_view id_cont,std::string_view cpf);                
     void getHistorico(std::ostream& out_);
-    void setIdconta(std::string id);
-    void setNumconta(std::string num_conta);
-    std::string getIdconta();
-    std::string getNumconta();
-    void addConta(std::string id_conta, std::string cpf, long long saldo);
+    void setIdconta(std::string_view id);
+    void setNumconta(std::string_view num_conta);
+    std::string getIdconta() const;
+    std::string getNumconta() const;
+    void addConta(std::string_view id_conta,std::string_view cpf, long long saldo);
 };
 
 

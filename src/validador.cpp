@@ -2,10 +2,8 @@
 
 using namespace std;
 
-validador::validador(ostream& out): out_(out){}
 
-
-bool validador::verificastr(const char *valor)
+bool validador::verificastr(const char *valor) const
 {
     for (int i = 0; valor[i] != '\0'; i++)
     {
@@ -18,7 +16,7 @@ bool validador::verificastr(const char *valor)
     return true;
 }
 
-bool validador::verificanum(const char *valor)
+bool validador::verificanum(const char *valor) const
 {
 
     for (int i = 0; valor[i] != '\0'; i++)
@@ -32,7 +30,7 @@ bool validador::verificanum(const char *valor)
     return true;
 }
 
-bool validador::validaCarac(const string &valida)
+bool validador::validaCarac(const string &valida) const
 {
     if(valida.size() < 8 ){
         cout << "Senha deve conter pelo menos 8 caracters, incluindo um caracter especial.\n";
@@ -49,7 +47,8 @@ bool validador::validaCarac(const string &valida)
     return false;
 }
 
-bool validador::validaVazio(const char* nome, size_t tam_nome){
+bool validador::validaVazio(const char* nome, size_t tam_nome) const
+{
 size_t cont = 0;
 size_t contcarac = 0;
 if(nome[0] == ' '){

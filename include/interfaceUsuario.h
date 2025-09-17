@@ -9,10 +9,8 @@
 class interfaceUsuario
 {
 private:
-    std::istream& in_;
-    std::ostream& out_;
-    void exibirMenu();
-    std::string fluxoDeLogin();
+    void exibirMenu() const;
+    bool fluxoDeLogin(std::string& aux);
     void processarAberturaConta();
     void processarTransferencia();
     void processarConsultaSaldo();
@@ -24,7 +22,7 @@ private:
     validador validador_;
 
 public:
-    interfaceUsuario(banco& b, std::istream& in,std::ostream& out);
+    explicit interfaceUsuario(banco& b);
     void executar();
 };
 

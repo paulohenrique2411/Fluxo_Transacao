@@ -2,7 +2,7 @@
 #include "Logger.h"
 using namespace std;
 
-banco::banco(ostream& out): out_(out), db(out), ga(out), vd(out)
+banco::banco()
 {
     
     db.extracaoDados(contas, clients);
@@ -12,7 +12,7 @@ banco::~banco(){
     closedb();
 }
 
-std::string banco::gerar_id_robusto()
+std::string banco::gerar_id_robusto() const
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para criar id_conta aleatorio ");
     
@@ -24,12 +24,12 @@ std::string banco::gerar_id_robusto()
     return std::to_string(gerador);
 }
 
-bool banco::login(string id_conta, string senha)
+bool banco::login(const string& id_conta,const string& senha)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para validar se a senha está correta");
     if (contas.count(id_conta) != 1)
     {
-        out_ << "Essa conta não existe ! \n";
+        cout << "Essa conta não existe ! \n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario informou uma conta invalida para validar a senha, conta informada: " + id_conta);
         return false;
     }
@@ -44,7 +44,7 @@ bool banco::login(string id_conta, string senha)
     if (crypto_pwhash_str_verify(hash_banco.c_str(), senha.c_str(), senha.length()) != 0)
     {
         Logger::getInstance().log(LogLevel::WARNING, "Usuario informou a senha incorreta");
-        out_ << "Senha incorreta. \n";
+        cout << "Senha incorreta. \n";
         return false;
     }
     Logger::getInstance().log(LogLevel::INFO, "Senha informada pelo usuario estava correta ");
@@ -52,10 +52,10 @@ bool banco::login(string id_conta, string senha)
 }
 
 
-bool banco::abrir_conta(string nome, string cpf, string senha)
+bool banco::abrir_conta(const string& nome,const string& cpf,const string& senha)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para criar uma conta");
-    char aux[256];
+    string aux;
     string id_conta = gerar_id_robusto();
 
     if (!(vd.validaCarac(senha)))
@@ -66,52 +66,50 @@ bool banco::abrir_conta(string nome, string cpf, string senha)
 
     if (sizeof(nome) > sizeof(aux))
     {
-        out_ << "Nome e maior do que permitido";
-        out_ << "Digite o nome do cliente a ser cadastrado: ";
+        cout << "Nome e maior do que permitido";
+        cout << "Digite o nome do cliente a ser cadastrado: ";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario forneceu um valor maior do que o buffer alocado");
         return false;
-    }else if(!vd.validaVazio(nome.c_str(),nome.length()),out_){
+    }else if(!vd.validaVazio(nome.c_str(),nome.length())){
         Logger::getInstance().log(LogLevel::WARNING, "Usuario forneceu um nome vazio para fazer o cadastro.");
         return false;
     }
-
-    char hash_senha[crypto_pwhash_STRBYTES];
 
     if (sodium_init() < 0)
     {
         Logger::getInstance().log(LogLevel::ERROR, "Erro ao iniciar a biblioteca de criptografia.");
         return false;
     }
-
+    char hash_senha[crypto_pwhash_STRBYTES];
     if (crypto_pwhash_str(hash_senha, senha.c_str(), senha.length(), crypto_pwhash_OPSLIMIT_INTERACTIVE, crypto_pwhash_MEMLIMIT_INTERACTIVE) != 0)
     {
         Logger::getInstance().log(LogLevel::ERROR, "Erro ao criar o hash da senha!");
         return false;
     }
 
-    while (!vd.verificastr(nome.c_str()))
+    if(!vd.verificastr(nome.c_str()))
     {
-        out_ << "Nome não pode conter Numeros, digite o nome novamente. \n";
+        cout << "Nome não pode conter Numeros, digite o nome novamente. \n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario forneceu o Nome com numeros");
         return false;
     }
-    while (!vd.verificanum(cpf.c_str()))
+    if(!vd.verificanum(cpf.c_str()))
     {
-        out_ << "CPF não pode conter caracteres, digite o CPF novamente: \n";
+        cout << "CPF não pode conter caracteres, digite o CPF novamente: \n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario forneceu o CPF com caracteres");
         return false;
     }
 
-    contas.emplace(id_conta, make_shared<contabancaria>());
+    contas.try_emplace(id_conta, make_shared<contabancaria>());
     contas[id_conta]->nova_conta(id_conta, cpf);
-    clients.emplace(cpf, make_shared<cliente>());
+    clients.try_emplace(cpf, make_shared<cliente>());
     clients[cpf]->addConta(id_conta);
     clients[cpf]->setNome(nome);
 
-    out_ << "Conta Bancaria criada! \n";
-    out_ << "Nome cadastrado: " << nome << endl;
-    out_ << "CPF cadastrado: " << cpf << endl;
-    out_ << "ID conta: " << id_conta << endl;
+    cout << "Conta Bancaria criada! \n";
+    cout << "Nome cadastrado: " << nome << endl;
+    cout << "CPF cadastrado: " << cpf << endl;
+    cout << "ID conta: " << id_conta << endl;
     Logger::getInstance().log(LogLevel::INFO, "Criacao de conta realizada com sucesso conta: " + id_conta + " Nome: " + nome + " CPF: " + cpf);
     db.addDadosCont(id_conta, nome, cpf, contas[id_conta]->get_saldo(), hash_senha);
     return true;
@@ -121,22 +119,22 @@ void banco::realizar_transferencia(const string &id_origem, const string &id_des
 {
     if (id_origem == id_destino)
     {
-        out_ << "Não é possivel realizar a transferência para a mesma conta. \n";
+        cout << "Não é possivel realizar a transferência para a mesma conta. \n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou realizar a transferencia para a mesma conta");
         return;
     }
 
-    lock_guard<mutex> lock(mtx_contas);
+    scoped_lock<mutex> lock(mtx_contas);
 
     if (!(contas.count(id_origem)))
     {
-        out_ << "Essa conta não existe, tente novamente com uma conta valida.\n";
+        cout << "Essa conta não existe, tente novamente com uma conta valida.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou realizar a transferencia com uma conta invalida");
         return;
     }
     if (!(contas.count(id_destino)))
     {
-        out_ << "Conta destino não existe, tente novamente com uma conta valida.\n";
+        cout << "Conta destino não existe, tente novamente com uma conta valida.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou realizar a transferencia para uma conta invalida");
         return;
     }
@@ -145,12 +143,12 @@ void banco::realizar_transferencia(const string &id_origem, const string &id_des
     {
         contas[id_destino]->creditar(valor);
 
-        out_ << "Transação realizada!!! \n";
+        cout << "Transação realizada!!! \n";
         Logger::getInstance().log(LogLevel::INFO, "usuario realizou uma transacao da conta: " + id_origem + " para a conta: " + id_destino + " no valor de: R$" + to_string(valor));
     }
     else
     {
-        out_ << "Saldo insuficiente!!";
+        cout << "Saldo insuficiente!!";
         Logger::getInstance().log(LogLevel::INFO, "Usuario da conta" + id_origem +
                                                       " não tinha saldo o suficiente para realizar a transferencia de R$" + to_string(valor));
         return;
@@ -163,7 +161,7 @@ void banco::realizar_transferencia(const string &id_origem, const string &id_des
     Logger::getInstance().log(LogLevel::INFO, "Transferencia da conta: " + id_origem + " para a conta: " + id_destino + " com o valor: R$" + to_string(valor) + " realizado com sucesso.");
 }
 
-int banco::consultar_saldo(string id_conta)
+int banco::consultar_saldo(const string& id_conta)
 {
     if (contas.count(id_conta))
     {
@@ -171,21 +169,21 @@ int banco::consultar_saldo(string id_conta)
     }
     else
     {
-        out_ << "Essa conta não existe, tente novamente com uma conta valida.\n";
+        cout << "Essa conta não existe, tente novamente com uma conta valida.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou consultar o saldo de uma conta invalida conta: " + id_conta);
     }
     return -1;
 }
 
-void banco::consultahistorico(string id_conta)
+void banco::consultahistorico(const string& id_conta)
 {
     if (contas.count(id_conta))
     {
-        contas[id_conta]->getHistorico(out_);
+        contas[id_conta]->getHistorico(cout);
     }
     else
     {
-        out_ << "Essa conta não existe, tente novamente com uma conta valida.\n";
+        cout << "Essa conta não existe, tente novamente com uma conta valida.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou consultar o historico de uma conta invalida conta: " + id_conta);
     }
 }
@@ -195,25 +193,25 @@ void banco::closedb()
     db.finaliza();
 }
 
-vector<string> banco::consulta_contas(string cpf)
+bool banco::consulta_contas(const string& cpf, vector<string> &lista)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para consultar contas disponiveis com CPF: " + cpf);
     if (clients.count(cpf) > 0)
     {   
         Logger::getInstance().log(LogLevel::INFO, "CPF consultado contem conta bancaria cadastrada");
-       return clients[cpf]->getLista();
+       lista = clients[cpf]->getLista();
+       return true;
     }else{
         Logger::getInstance().log(LogLevel::WARNING, "CPF consultado nao contem conta bancaria cadastrada");
-        vector<string> vazio;
-        return vazio;
+        return false;
     }
 }
 
-void banco::depositar(string id_conta, long long valor)
+void banco::depositar(const string& id_conta, long long valor)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para Depositar valor. ");
     if (contas.count(id_conta) == 0){
-        out_ << "Essa conta não existe, tente novamente com uma conta valida.\n";
+        cout << "Essa conta não existe, tente novamente com uma conta valida.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou consultar o historico de uma conta invalida conta: " + id_conta);
         return;
     }
@@ -222,16 +220,16 @@ void banco::depositar(string id_conta, long long valor)
     db.transferencia(id_conta, contas[id_conta]->get_saldo());
     db.addDadosHis(db.getTIPO_DEPOSITO(), db.getData(), id_conta, "", valor);
 
-    out_ << "Valor depositado com sucesso!";
+    cout << "Valor depositado com sucesso!";
     Logger::getInstance().log(LogLevel::INFO, "Usuario realizou o deposito na conta: " + id_conta + " no valor de R$" + to_string(valor));
 }
 
-void banco::sacar(string id_conta, long long valor)
+void banco::sacar(const string& id_conta, long long valor)
 {
 
     if (valor > contas[id_conta]->get_saldo())
     {
-        out_ << "Não é possivel sacar esse valor tente novamente com um valor disponivel.\n";
+        cout << "Não é possivel sacar esse valor tente novamente com um valor disponivel.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario da conta" + id_conta + " tentou sacar R$" + to_string(valor) + ", porem seu saldo nao era o suficiente");
         return;
     }
@@ -240,22 +238,17 @@ void banco::sacar(string id_conta, long long valor)
     contas[id_conta]->add_historico(valor, db.getTIPO_SAQUE(), db.getData(), id_conta, "");
     db.transferencia(id_conta, contas[id_conta]->get_saldo());
     db.addDadosHis(db.getTIPO_SAQUE(), db.getData(), id_conta, "", valor);
-    out_ << "Saque realizado com sucesso!!\n";
-    out_ << "Obrigado por usar nosso banco <3";
+    cout << "Saque realizado com sucesso!!\n";
+    cout << "Obrigado por usar nosso banco <3";
     Logger::getInstance().log(LogLevel::INFO, "Usuario da conta: " + id_conta + " realizou o saque no valor de R$" + to_string(valor));
 }
 
-bool banco::excluir_conta(std::string id_conta, std::string id_conta_destino)
+bool banco::excluir_conta(const std::string& id_conta)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para apagar conta do usuario ");
-    if (db.dropContaAtomica(id_conta, id_conta_destino, (contas[id_conta]->get_saldo() + contas[id_conta_destino]->get_saldo())))
+    if (db.dropContaAtomica(id_conta))
     {
-        if(!id_conta_destino.empty()){
-            realizar_transferencia(id_conta,id_conta_destino, contas[id_conta]->get_saldo());
-        }
-        
-        vector<string> valida = clients[contas[id_conta]->getIdconta()]->getLista();
-        if(valida.size() == 1){
+        if(vector<string> valida = clients[contas[id_conta]->getIdconta()]->getLista(); valida.size() == 1){
         clients.erase(contas[id_conta]->getIdconta());
         }else{
             if(clients[contas[id_conta]->getIdconta()]->remove_conta(id_conta));
@@ -271,21 +264,21 @@ bool banco::excluir_conta(std::string id_conta, std::string id_conta_destino)
         Logger::getInstance().log(LogLevel::WARNING, "Não foi possivel deletar a conta: " + id_conta + " do usuario:" + clients[contas[id_conta]->getIdconta()]->getNome());
     }
 
-    out_ << "Exclusao da conta: " << id_conta << " realizado com sucesso!\n";
+    cout << "Exclusao da conta: " << id_conta << " realizado com sucesso!\n";
     return true;
 }
 
-void banco::travaConta(string conta)
+void banco::travaConta(const string& conta)
 {
     ga.ativaTrava(conta);
 }
 
-bool banco::verificaTrava(string conta)
+bool banco::verificaTrava(const string& conta)
 {
     return ga.verificaTrava(conta);
 }
 
-bool banco::validaConta(string cpf)
+bool banco::validaConta(const string& cpf) const 
 {
     if (clients.count(cpf) == 1)
     {
@@ -294,7 +287,7 @@ bool banco::validaConta(string cpf)
     return false;
 }
 
-bool banco::verificaNome(string cpf, string *nome)
+bool banco::verificaNome(const string& cpf, string *nome)
 {
     if (clients[cpf]->getNome() == *nome)
     {
@@ -304,13 +297,13 @@ bool banco::verificaNome(string cpf, string *nome)
     return false;
 }
 
-void banco::alteraNome(std::string cpf, std::string nome)
+void banco::alteraNome(const std::string& cpf,const std::string& nome)
 {
     clients[cpf]->setNome(nome);
     db.alteraNome(cpf, nome);
 }
 
-void banco::clear()
+void banco::clear() const
 {
     system("clear");
 }

@@ -60,7 +60,14 @@
         "iomanip": "cpp",
         "span": "cpp",
         "variant": "cpp",
-        "fstream": "cpp"
+        "fstream": "cpp",
+        "any": "cpp",
+        "csignal": "cpp",
+        "forward_list": "cpp",
+        "list": "cpp",
+        "map": "cpp",
+        "set": "cpp",
+        "unordered_set": "cpp"
     },
     "makefile.makefilePath": "ph@PHDS:~/projeto_cpp/Fluxo_Transacao/testes",
     "sonarlint.connectedMode.project": {

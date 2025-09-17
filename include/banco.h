@@ -23,36 +23,33 @@
 class banco
 {
 private:
-    std::ostream& out_;
     std::unordered_map<std::string, std::shared_ptr<contabancaria>> contas;
     std::mutex mtx_contas;
     std::unordered_map<std::string, std::shared_ptr<cliente>> clients;
-    // std::mutex mtx_clients;
     banco_db db;
     gerenciadorAcesso ga;
     validador vd;
 
 public:
-    banco(std::ostream& out);
+    explicit banco();
     ~banco();
-    bool login(std::string id_conta, std::string senha);
-    bool abrir_conta(std::string nome, std::string cpf, std::string senha);
+    bool login(const std::string& id_conta,const std::string& senha);
+    bool abrir_conta(const std::string& nome,const std::string& cpf,const std::string& senha);
     void realizar_transferencia(const std::string &id_origem, const std::string &id_destino, long long valor);
-    int consultar_saldo(std::string id_conta);
-    void consultahistorico(std::string id_conta);
-    std::vector<std::string> consulta_contas(std::string);
+    int consultar_saldo(const std::string& id_conta);
+    void consultahistorico(const std::string& id_conta);
+    bool consulta_contas(const std::string& cpf, std::vector<std::string> &lista);
     void closedb();
-    std::string consulta_cpf(std::string cpf);
-    std::string gerar_id_robusto();
-    void depositar(std::string id_conta, long long valor);
-    void sacar(std::string id_conta, long long valor);
-    bool excluir_conta(std::string id_conta, std::string id_conta_destino);
-    void travaConta(std::string conta);
-    bool verificaTrava(std::string conta);
-    bool validaConta(std::string cpf);
-    bool verificaNome(std::string cpf, std::string *nome);
-    void alteraNome(std::string cpf, std::string nome);
-    void clear();
+    std::string gerar_id_robusto() const;
+    void depositar(const std::string& id_conta, long long valor);
+    void sacar(const std::string& id_conta, long long valor);
+    bool excluir_conta(const std::string& id_conta);
+    void travaConta(const std::string& conta);
+    bool verificaTrava(const std::string& conta);
+    bool validaConta(const std::string& cpf) const;
+    bool verificaNome(const std::string&, std::string *nome);
+    void alteraNome(const std::string&,const std::string& nome);
+    void clear() const;
 };
 
 #endif
