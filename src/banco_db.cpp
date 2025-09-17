@@ -517,7 +517,7 @@ bool banco_db::transferenciaAtomica(const std::string& id_origem, long long valo
     }
 }
 
-bool banco_db::dropContaAtomica(std::string id_conta)
+bool banco_db::dropContaAtomica(const std::string& id_conta)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para excluir conta do banco de dados ");
 
@@ -542,7 +542,7 @@ bool banco_db::dropContaAtomica(std::string id_conta)
         }
 }
 
-string banco_db::getData()
+string banco_db::getData() const
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para obter a data e hora atual (true)");
     time_t timestamp = time(nullptr);

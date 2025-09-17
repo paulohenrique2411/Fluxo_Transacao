@@ -52,9 +52,9 @@ public:
 
     bool transferenciaAtomica(const std::string& id_origem, long long valor_origem,const std::string& id_destino, long long valor_destino, long long valor_transacao);
 
-    bool dropContaAtomica(std::string id_conta);
+    bool dropContaAtomica(const std::string& id_conta);
 
-    std::string getData();
+    std::string getData() const;
 
 };
 
