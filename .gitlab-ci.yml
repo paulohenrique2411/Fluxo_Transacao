@@ -40,18 +40,15 @@ build-and-analyze:
   dependencies: [get-sonar-binaries]
   artifacts:
     paths:
-      - app
       - coverage.xml
   script:
+    - set -ex
     - apt-get update && apt-get install -y libsodium-dev libsqlite3-dev lcov gcovr
-    # roda testes + coverage (gera coverage.xml)
+    # O 'make coverage' agora gera o XML no formato correto graças à sua alteração no Makefile.
     - make coverage
-    # corrige versão do XML para compatibilidade com SonarCloud
-    - sed -i 's/version="gcovr [0-9.]*"/version="1"/' coverage.xml
-    # debug opcional para garantir que arquivos de cobertura existem
     - echo "=== Arquivos de cobertura encontrados ==="
     - find . -name "*.gcda" -o -name "*.gcno" || true
-    # --- COMANDO CORRIGIDO EM UMA ÚNICA LINHA ---
+    # Comando do scanner, agora sem precisar do 'sed'.
     - sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="${SONAR_TOKEN}" -Dsonar.cfamily.build-wrapper-output=bw-output -Dsonar.coverageReportPaths=coverage.xml
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
