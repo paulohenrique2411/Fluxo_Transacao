@@ -51,14 +51,8 @@ build-and-analyze:
     # debug opcional para garantir que arquivos de cobertura existem
     - echo "=== Arquivos de cobertura encontrados ==="
     - find . -name "*.gcda" -o -name "*.gcno" || true
-    # executa análise no SonarCloud
-    - sonar-scanner/bin/sonar-scanner \
-        -Dsonar.projectKey="projetos333529_fluxo_transacao" \
-        -Dsonar.organization="projetos333529" \
-        -Dsonar.host.url="https://sonarcloud.io" \
-        -Dsonar.token="${SONAR_TOKEN}" \
-        -Dsonar.cfamily.build-wrapper-output=bw-output \
-        -Dsonar.coverageReportPaths=coverage.xml
+    # --- COMANDO CORRIGIDO EM UMA ÚNICA LINHA ---
+    - sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="${SONAR_TOKEN}" -Dsonar.cfamily.build-wrapper-output=bw-output -Dsonar.coverageReportPaths=coverage.xml
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
