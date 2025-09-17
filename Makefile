@@ -31,8 +31,8 @@ run:
 	./$(TEST_EXECUTABLE)
 
 coverage:
-    rm -f coverage.xml
-    gcovr -r . --sonarqube
+	rm -f coverage.xml
+	gcovr -r . --sonarqube
     # sed -i 's/version="gcovr [0-9.]*"/version="1"/' coverage.xml
 
 .PHONY: clean
