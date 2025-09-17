@@ -43,19 +43,32 @@ build-and-analyze:
       - coverage.xml
   script:
     - set -ex
-    - apt-get update && apt-get install -y libsodium-dev libsqlite3-dev lcov gcovr
+    # 1. Instala TODAS as dependências, incluindo gtest, gmock e cmake
+    - apt-get update && apt-get install -y \
+        libsodium-dev \
+        libsqlite3-dev \
+        lcov \
+        gcovr \
+        libgtest-dev \
+        libgmock-dev \
+        cmake
+
+    # 2. Compila e instala o Google Test a partir do código-fonte baixado
+    - echo "Compilando e instalando Google Test..."
+    - cd /usr/src/googletest
+    - cmake .
+    - make
+    - cp lib/*.a /usr/local/lib/
+    # Retorna ao diretório do projeto
+    - cd "${CI_PROJECT_DIR}"
     
-    # 1. Compila o projeto DENTRO do build-wrapper para que o Sonar entenda a compilação.
-    #    Este comando também gera o executável com as flags de coverage necessárias.
-    - build-wrapper/build-wrapper-linux-x86-64 --out-dir bw-output make
+    # 3. Executa a compilação do seu projeto (que agora encontrará o gtest)
+    - build-wrapper/build-wrapper-linux-x86-64 --out-dir bw-output make all
     
-    # 2. Roda os testes para gerar os arquivos .gcda e .gcno
-    - ./testes
+    # 4. Executa o alvo 'coverage' do Makefile para rodar os testes e gerar o relatório
+    - make coverage
     
-    # 3. Gera o relatório de cobertura a partir dos resultados dos testes
-    - gcovr -r . --sonarqube coverage.xml
-    
-    # 4. Executa o SonarScanner com as informações de compilação e cobertura
+    # 5. Executa o SonarScanner
     - sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="${SONAR_TOKEN}" -Dsonar.cfamily.build-wrapper-output=bw-output -Dsonar.coverageReportPaths=coverage.xml
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
