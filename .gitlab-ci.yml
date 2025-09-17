@@ -44,7 +44,7 @@ build-and-analyze:
     - make coverage
     - sed -i 's/version="gcovr [0-9.]*"/version="1"/' coverage.xml
     - sonar-scanner/bin/sonar-scanner \
-      -Dsonar.projectKey="projetos333529_projeto_cpp" \
+      -Dsonar.projectKey="projetos333529" \
       -Dsonar.organization="${SONAR_ORGANIZATION}" \
       -Dsonar.host.url="${SONAR_HOST_URL}" \
       -Dsonar.token="${SONAR_TOKEN}" \
