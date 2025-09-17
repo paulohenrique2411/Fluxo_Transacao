@@ -62,5 +62,10 @@
         "variant": "cpp",
         "fstream": "cpp"
     },
-    "makefile.makefilePath": "ph@PHDS:~/projeto_cpp/Fluxo_Transacao/testes"
+    "makefile.makefilePath": "ph@PHDS:~/projeto_cpp/Fluxo_Transacao/testes",
+    "sonarlint.connectedMode.project": {
+        "connectionId": "projetos333529",
+        "projectKey": "projetos333529_projeto_cpp"
+    },
+    "sonarlint.pathToCompileCommands": "${workspaceFolder}/compile_commands.json"
 }
