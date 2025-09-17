@@ -19,7 +19,6 @@ class Logger
 public:
     static Logger& getInstance();
     void log(LogLevel level, const std::string& message);
-    static Logger instance;
 private:
     Logger();
     ~Logger();

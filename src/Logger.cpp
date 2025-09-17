@@ -3,6 +3,7 @@
 using namespace std;
 
 Logger& Logger::getInstance(){
+    static Logger instance;
     return instance;
 }
 
@@ -10,7 +11,7 @@ Logger::Logger(){
     log_file_.open("banco_app.log", ios::out | ios::app);
     if (!log_file_.is_open())
     {
-        //out_ << "ERRO CRITICO: Nao foi possivel abrir o arquivo de log." << endl;
+        cout << "ERRO CRITICO: Nao foi possivel abrir o arquivo de log." << endl;
     }
      
 }

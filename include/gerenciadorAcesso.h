@@ -13,9 +13,8 @@ private:
     std::chrono::steady_clock::time_point trava_timestamp;
     bool trava_ativa = false;
 public:
-   gerenciadorAcesso();
    void ativaTrava(const std::string& aux);
-   bool verificaTrava(std::string aux);
+   bool verificaTrava(std::string_view aux);
 };
 
 

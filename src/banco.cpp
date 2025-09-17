@@ -161,7 +161,7 @@ void banco::realizar_transferencia(const string &id_origem, const string &id_des
     Logger::getInstance().log(LogLevel::INFO, "Transferencia da conta: " + id_origem + " para a conta: " + id_destino + " com o valor: R$" + to_string(valor) + " realizado com sucesso.");
 }
 
-int banco::consultar_saldo(const string& id_conta)
+long long banco::consultar_saldo(const string& id_conta)
 {
     if (contas.count(id_conta))
     {

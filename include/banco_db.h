@@ -22,6 +22,8 @@ private:
     std::string erro;
 public:
 
+    explicit banco_db();
+
     void finaliza();
 
     bool addDadosHis(const std::string& tipo,const std::string& data_hora,const std::string& id_origem,const std::string& id_destino, long long saldo);
@@ -46,7 +48,7 @@ public:
 
     bool dropconta(const std::string& id_conta);
 
-    bool drophistorico(const string& id_conta);
+    bool drophistorico(const std::string& id_conta);
 
     bool transferenciaAtomica(const std::string& id_origem, long long valor_origem,const std::string& id_destino, long long valor_destino, long long valor_transacao);
 

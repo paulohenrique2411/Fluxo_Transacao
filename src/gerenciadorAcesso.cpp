@@ -13,7 +13,7 @@ void gerenciadorAcesso::ativaTrava(const string& aux)
     cout << "Varias tentativas de acesso, tente novamente mais tarde.\n";
 }
 
-bool gerenciadorAcesso::verificaTrava(string aux){
+bool gerenciadorAcesso::verificaTrava(string_view aux){
     Logger::getInstance().log(LogLevel::INFO, "Chamada para verificar se a conta esta travada");
     if (trava_ativa)
     {

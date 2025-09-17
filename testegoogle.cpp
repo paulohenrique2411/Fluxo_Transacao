@@ -7,7 +7,7 @@
 using namespace std;
 
 TEST(Testeabirconta, abreConta1){
-    banco meu_banco(std::cout);
+    banco meu_banco;
     string nome = "ABA";
     string cpf = "11";
     string senha = "senh@com8caracter";
@@ -18,7 +18,7 @@ TEST(Testeabirconta, abreConta1){
 }
 
 TEST(Testeabirconta, abreConta2){
-    banco meu_banco(std::cout);
+    banco meu_banco;
     string nome = "ABAtwo";
     string cpf = "12";
     string senha = "senh@com8caracter";
@@ -29,7 +29,7 @@ TEST(Testeabirconta, abreConta2){
 }
 
 TEST(Testeabirconta, abreConta3){
-    banco meu_banco(std::cout);
+    banco meu_banco;
     string nome = "ABAthree";
     string cpf = "13";
     string senha = "senh@com8caracter";
