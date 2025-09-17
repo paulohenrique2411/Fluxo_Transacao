@@ -32,7 +32,7 @@ run:
 
 coverage:
 	rm -f coverage.xml
-	gcovr -r $(PWD) --object-directory build/obj/ --cobertura-pretty -o coverage.xml --gcov-ignore-errors=no_working_dir_found
+	gcovr -r $(PWD) --cobertura-pretty -o coverage.xml --gcov-ignore-errors=no_working_dir_found
 	head -n 40 coverage.xml || true
 	sed -i 's/version="gcovr [0-9.]*"/version="1"/' coverage.xml
 
