@@ -62,7 +62,7 @@ build-and-analyze:
     - make coverage
     
     # Executa o SonarScanner
-    - sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="${SONAR_TOKEN}" -Dsonar.sources=src -Dsonar.cfamily.build-wrapper-output=bw-output -Dsonar.coverageReportPaths=coverage.xml
+    - sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="${SONAR_TOKEN}" -Dsonar.cfamily.build-wrapper-output=bw-output -Dsonar.coverageReportPaths=coverage.xml
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
