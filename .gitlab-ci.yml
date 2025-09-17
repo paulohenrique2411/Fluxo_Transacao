@@ -41,18 +41,22 @@ build-and-analyze:
       - app
   script:
     - apt-get update && apt-get install -y libsodium-dev libsqlite3-dev lcov gcovr
+    # roda testes e gera coverage
     - make coverage
+    # corrige versão para compatibilidade com o SonarCloud
     - sed -i 's/version="gcovr [0-9.]*"/version="1"/' coverage.xml
+    # executa análise no SonarCloud
     - sonar-scanner/bin/sonar-scanner \
-      -Dsonar.projectKey="projetos333529" \
-      -Dsonar.organization="${SONAR_ORGANIZATION}" \
-      -Dsonar.host.url="${SONAR_HOST_URL}" \
-      -Dsonar.token="${SONAR_TOKEN}" \
-      -Dsonar.cfamily.build-wrapper-output=bw-output \
-      -Dsonar.coverageReportPaths=coverage.xml
+        -Dsonar.projectKey="projetos333529" \
+        -Dsonar.organization="fluxo_transacao" \
+        -Dsonar.host.url="https://sonarcloud.io" \
+        -Dsonar.token="${SONAR_TOKEN}" \
+        -Dsonar.cfamily.build-wrapper-output=bw-output \
+        -Dsonar.coverageReportPaths=coverage.xml
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
+
 
 
 # ---
