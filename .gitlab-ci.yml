@@ -47,8 +47,8 @@ build-and-analyze:
     - sed -i 's/version="gcovr [0-9.]*"/version="1"/' coverage.xml
     # executa análise no SonarCloud
     - sonar-scanner/bin/sonar-scanner \
-        -Dsonar.projectKey="projetos333529" \
-        -Dsonar.organization="fluxo_transacao" \
+        -Dsonar.projectKey="projetos333529_fluxo_transacao" \
+        -Dsonar.organization="projetos333529" \
         -Dsonar.host.url="https://sonarcloud.io" \
         -Dsonar.token="${SONAR_TOKEN}" \
         -Dsonar.cfamily.build-wrapper-output=bw-output \
