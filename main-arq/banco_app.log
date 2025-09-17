@@ -1,0 +1,73 @@
+[2025-09-16 15:14:24] [INFO] Chamda iniciador do banco de dados 
+[2025-09-16 15:14:24] [INFO] Banco de dados criado com sucesso 
+[2025-09-16 15:14:24] [INFO] Banco de dados iniciado com sucesso 
+[2025-09-16 15:14:24] [INFO] Banco de dados e Tabelas foram criados com sucesso 
+[2025-09-16 15:14:24] [INFO] Chamada Extracao do Banco de dados 
+[2025-09-16 15:14:24] [INFO] Inclusao de dados local realizada 
+[2025-09-16 15:14:24] [INFO] Extracao de dados do banco de dados realizada com sucesso! 
+[2025-09-16 15:14:24] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:14:25] [WARNING] Usuario forneceu uma entrada invalida 
+[2025-09-16 15:14:25] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:14:27] [WARNING] ario forneceu uma entrada invalida 
+[2025-09-16 15:14:27] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:14:57] [WARNING] forneceu uma entrada invalida 
+[2025-09-16 15:14:57] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:15:11] [INFO] Chamda iniciador do banco de dados 
+[2025-09-16 15:15:11] [INFO] Banco de dados criado com sucesso 
+[2025-09-16 15:15:11] [INFO] Banco de dados iniciado com sucesso 
+[2025-09-16 15:15:11] [INFO] Banco de dados e Tabelas foram criados com sucesso 
+[2025-09-16 15:15:11] [INFO] Chamada Extracao do Banco de dados 
+[2025-09-16 15:15:11] [INFO] Inclusao de dados local realizada 
+[2025-09-16 15:15:11] [INFO] Extracao de dados do banco de dados realizada com sucesso! 
+[2025-09-16 15:15:11] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:15:13] [WARNING] Usuario forneceu uma entrada invalida 
+[2025-09-16 15:15:13] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:15:21] [WARNING] ario forneceu uma entrada invalida 
+[2025-09-16 15:15:21] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:15:57] [INFO] Chamda iniciador do banco de dados 
+[2025-09-16 15:15:57] [INFO] Banco de dados criado com sucesso 
+[2025-09-16 15:15:57] [INFO] Banco de dados iniciado com sucesso 
+[2025-09-16 15:15:57] [INFO] Banco de dados e Tabelas foram criados com sucesso 
+[2025-09-16 15:15:57] [INFO] Chamada Extracao do Banco de dados 
+[2025-09-16 15:15:57] [INFO] Inclusao de dados local realizada 
+[2025-09-16 15:15:57] [INFO] Extracao de dados do banco de dados realizada com sucesso! 
+[2025-09-16 15:15:57] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:15:59] [WARNING] ario forneceu uma entrada invalida 
+[2025-09-16 15:15:59] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:17:27] [INFO] Chamda iniciador do banco de dados 
+[2025-09-16 15:17:27] [INFO] Banco de dados criado com sucesso 
+[2025-09-16 15:17:27] [INFO] Banco de dados iniciado com sucesso 
+[2025-09-16 15:17:27] [INFO] Banco de dados e Tabelas foram criados com sucesso 
+[2025-09-16 15:17:27] [INFO] Chamada Extracao do Banco de dados 
+[2025-09-16 15:17:27] [INFO] Inclusao de dados local realizada 
+[2025-09-16 15:17:27] [INFO] Extracao de dados do banco de dados realizada com sucesso! 
+[2025-09-16 15:17:27] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:17:29] [WARNING] Usuario forneceu uma entrada invalida 
+[2025-09-16 15:17:29] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:17:35] [INFO] ario forneceu uma entrada: 
+[2025-09-16 15:17:35] [INFO] Usuario selecionou a opcao [3 - consultar saldo] 
+[2025-09-16 15:17:37] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-16 15:17:37] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-16 15:17:39] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 15:17:42] [INFO] forneceu uma entrada: 
+[2025-09-16 15:17:42] [INFO] Chamada para finalizar o banco de dados. 
+[2025-09-16 16:35:28] [INFO] Chamda iniciador do banco de dados 
+[2025-09-16 16:35:28] [INFO] Banco de dados criado com sucesso 
+[2025-09-16 16:35:28] [INFO] Banco de dados iniciado com sucesso 
+[2025-09-16 16:35:28] [INFO] Banco de dados e Tabelas foram criados com sucesso 
+[2025-09-16 16:35:28] [INFO] Chamada Extracao do Banco de dados 
+[2025-09-16 16:35:28] [INFO] Inclusao de dados local realizada 
+[2025-09-16 16:35:28] [INFO] Extracao de dados do banco de dados realizada com sucesso! 
+[2025-09-16 16:35:28] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 16:35:38] [INFO] forneceu uma entrada: 
+[2025-09-16 16:35:38] [INFO] Chamada para finalizar o banco de dados. 
+[2025-09-16 16:43:52] [INFO] Chamda iniciador do banco de dados 
+[2025-09-16 16:43:52] [INFO] Banco de dados criado com sucesso 
+[2025-09-16 16:43:52] [INFO] Banco de dados iniciado com sucesso 
+[2025-09-16 16:43:52] [INFO] Banco de dados e Tabelas foram criados com sucesso 
+[2025-09-16 16:43:52] [INFO] Chamada Extracao do Banco de dados 
+[2025-09-16 16:43:52] [INFO] Inclusao de dados local realizada 
+[2025-09-16 16:43:52] [INFO] Extracao de dados do banco de dados realizada com sucesso! 
+[2025-09-16 16:43:52] [INFO] Solicitado ao usuario uma entrada
+[2025-09-16 16:43:55] [INFO] forneceu uma entrada: 
+[2025-09-16 16:43:55] [INFO] Chamada para finalizar o banco de dados. 
