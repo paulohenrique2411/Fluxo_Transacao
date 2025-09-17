@@ -18,17 +18,15 @@ get-sonar-binaries:
     expire_in: 1 day
   script:
     - apt-get update && apt-get install -y curl unzip
-    # Baixa e configura o Sonar Scanner
-    - curl -sSLo ./sonar-scanner.zip 'https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip'
+    # Baixa versão correta do Sonar Scanner (com suporte a SonarCloud)
+    - curl -sSLo ./sonar-scanner.zip 'https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-6.2.1.4610-linux.zip'
     - unzip -o sonar-scanner.zip
-    - mv sonar-scanner-5.0.1.3006-linux sonar-scanner
-    # Baixa e configura o Build Wrapper (para C/C++)
+    - mv sonar-scanner-6.2.1.4610-linux sonar-scanner
+    # Baixa e configura o Build Wrapper (SonarCloud C++)
     - curl -sSLo ./build-wrapper.zip "https://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip"
     - unzip -o build-wrapper.zip
     - mv build-wrapper-linux-x86 build-wrapper
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH == "main"
+
 
 # ---
 build-and-analyze:
