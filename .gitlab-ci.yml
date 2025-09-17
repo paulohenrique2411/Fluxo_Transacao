@@ -1,14 +1,13 @@
 stages:
   - .pre
   - build
-  # - test  # se quiser rodar depois, pode reativar
 
 variables:
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
   GIT_DEPTH: "0"
 
 # ---
-# Baixa Sonar Scanner e Build Wrapper
+
 get-sonar-binaries:
   stage: .pre
   image: gcc:latest
@@ -18,12 +17,11 @@ get-sonar-binaries:
       - build-wrapper/
     expire_in: 1 day
   script:
+    - set -ex
     - apt-get update && apt-get install -y curl unzip
-    # Baixa versão estável do Sonar Scanner (compatível com SonarCloud)
     - curl -sSLo ./sonar-scanner.zip "https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip"
     - unzip -o sonar-scanner.zip
     - mv sonar-scanner-5.0.1.3006-linux sonar-scanner
-    # Baixa e configura o Build Wrapper (SonarCloud C++)
     - curl -sSLo ./build-wrapper.zip "https://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip"
     - unzip -o build-wrapper.zip
     - mv build-wrapper-linux-x86 build-wrapper
@@ -32,7 +30,7 @@ get-sonar-binaries:
     - if: $CI_COMMIT_BRANCH == "main"
 
 # ---
-# Compila, roda testes e envia análise para o SonarCloud
+
 build-and-analyze:
   stage: build
   image: gcc:latest
@@ -43,40 +41,17 @@ build-and-analyze:
       - coverage.xml
   script:
     - set -ex
-    # CORREÇÃO: Todos os pacotes em uma única linha para evitar erros de formatação
     - apt-get update && apt-get install -y libsodium-dev libsqlite3-dev lcov gcovr libgtest-dev libgmock-dev cmake
-    
-    # Compila e instala o Google Test a partir do código-fonte baixado
     - echo "Compilando e instalando Google Test..."
     - cd /usr/src/googletest
     - cmake .
     - make
     - cp lib/*.a /usr/local/lib/
-    # Retorna ao diretório do projeto
     - cd "${CI_PROJECT_DIR}"
-    
-    # Executa a compilação do seu projeto
     - build-wrapper/build-wrapper-linux-x86-64 --out-dir bw-output make all
-    
-    # Executa o alvo 'coverage' do Makefile para rodar os testes e gerar o relatório
     - make coverage
-    
-    # Executa o SonarScanner
-    - sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="${SONAR_TOKEN}" -Dsonar.cfamily.build-wrapper-output=bw-output -Dsonar.coverageReportPaths=coverage.xml
+    # Comando do SonarScanner em uma única linha, como solicitado.
+    - sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="${SONAR_TOKEN}" -Dsonar.cfamily.compile-commands=bw-output/compile_commands.json -Dsonar.coverageReportPaths=coverage.xml
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
-
-# ---
-# (opcional) Job de execução do app compilado
-#test-job:
-#  stage: test
-#  image: gcc:latest
-#  needs: [build-and-analyze]
-#  dependencies: [build-and-analyze]
-#  script:
-#    - apt-get update && apt-get install -y libsodium23 libsqlite3-0
-#    - ./app
-#  rules:
-#    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-#    - if: $CI_COMMIT_BRANCH == "main"
