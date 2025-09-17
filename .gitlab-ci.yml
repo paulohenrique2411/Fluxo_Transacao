@@ -44,11 +44,18 @@ build-and-analyze:
   script:
     - set -ex
     - apt-get update && apt-get install -y libsodium-dev libsqlite3-dev lcov gcovr
-    # O 'make coverage' agora gera o XML no formato correto graças à sua alteração no Makefile.
-    - make coverage
-    - echo "=== Arquivos de cobertura encontrados ==="
-    - find . -name "*.gcda" -o -name "*.gcno" || true
-    # Comando do scanner, agora sem precisar do 'sed'.
+    
+    # 1. Compila o projeto DENTRO do build-wrapper para que o Sonar entenda a compilação.
+    #    Este comando também gera o executável com as flags de coverage necessárias.
+    - build-wrapper/build-wrapper-linux-x86-64 --out-dir bw-output make
+    
+    # 2. Roda os testes para gerar os arquivos .gcda e .gcno
+    - ./testes
+    
+    # 3. Gera o relatório de cobertura a partir dos resultados dos testes
+    - gcovr -r . --sonarqube coverage.xml
+    
+    # 4. Executa o SonarScanner com as informações de compilação e cobertura
     - sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="${SONAR_TOKEN}" -Dsonar.cfamily.build-wrapper-output=bw-output -Dsonar.coverageReportPaths=coverage.xml
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
