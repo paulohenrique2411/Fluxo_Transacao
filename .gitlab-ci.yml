@@ -19,10 +19,10 @@ get-sonar-binaries:
     expire_in: 1 day
   script:
     - apt-get update && apt-get install -y curl unzip
-    # Baixa versão correta do Sonar Scanner (SonarCloud)
-    - curl -sSLo ./sonar-scanner.zip "https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-6.2.1.4610-linux.zip"
+    # Baixa versão estável do Sonar Scanner (compatível com SonarCloud)
+    - curl -sSLo ./sonar-scanner.zip "https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip"
     - unzip -o sonar-scanner.zip
-    - mv sonar-scanner-6.2.1.4610-linux sonar-scanner
+    - mv sonar-scanner-5.0.1.3006-linux sonar-scanner
     # Baixa e configura o Build Wrapper (SonarCloud C++)
     - curl -sSLo ./build-wrapper.zip "https://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip"
     - unzip -o build-wrapper.zip
@@ -48,6 +48,9 @@ build-and-analyze:
     - make coverage
     # corrige versão do XML para compatibilidade com SonarCloud
     - sed -i 's/version="gcovr [0-9.]*"/version="1"/' coverage.xml
+    # debug opcional para garantir que arquivos de cobertura existem
+    - echo "=== Arquivos de cobertura encontrados ==="
+    - find . -name "*.gcda" -o -name "*.gcno" || true
     # executa análise no SonarCloud
     - sonar-scanner/bin/sonar-scanner \
         -Dsonar.projectKey="projetos333529_fluxo_transacao" \
