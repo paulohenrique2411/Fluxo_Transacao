@@ -27,12 +27,12 @@ $(TEST_EXECUTABLE): $(OBJECTS)
 	@mkdir -p ./build/obj
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-run:
+run: all
 	./$(TEST_EXECUTABLE)
 
-coverage:
+coverage: run
 	rm -f coverage.xml
-	gcovr -r . --sonarqube coverage.xml
+	gcovr --sonarqube -r $(PWD) -o coverage.xml
     # sed -i 's/version="gcovr [0-9.]*"/version="1"/' coverage.xml
 
 .PHONY: clean

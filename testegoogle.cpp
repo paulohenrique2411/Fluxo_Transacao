@@ -3,7 +3,7 @@
 #include "gtest/gtest.h"
 #include <string>
 #include <cctype>
-
+#include "interfaceUsuario.h"
 using namespace std;
 
 TEST(Testeabirconta, abreConta1){
@@ -30,11 +30,8 @@ TEST(Testeabirconta, abreConta2){
 
 TEST(Testeabirconta, abreConta3){
     banco meu_banco;
-    string nome = "ABAthree";
-    string cpf = "13";
-    string senha = "senh@com8caracter";
 
-    bool res = meu_banco.abrir_conta(nome, cpf,senha);
+    bool res = meu_banco.realizar_transferencia();
 
     ASSERT_EQ(res, true);
 }
