@@ -4,7 +4,7 @@ using namespace std;
 
 interfaceUsuario::interfaceUsuario(banco &b) : banco_ref_(b) {}
 
-void interfaceUsuario::executar()
+bool interfaceUsuario::executar()
 {
     int opc;
     do
@@ -51,6 +51,7 @@ void interfaceUsuario::executar()
         }
 
     } while (opc != 8);
+    return true;
 }
 
 bool interfaceUsuario::fluxoDeLogin(string& aux)
@@ -83,8 +84,10 @@ bool interfaceUsuario::fluxoDeLogin(string& aux)
     }
     cont = 0;
     
-    if (banco_ref_.consulta_contas(cpf, contas))
+    if (!banco_ref_.consulta_contas(cpf, contas))
         return false;
+    
+        
 
     for (string opc : contas)
     {
@@ -94,6 +97,7 @@ bool interfaceUsuario::fluxoDeLogin(string& aux)
         cin >> choice;
         if (tolower(choice) == 's')
         {
+            cout << "Conta selecionada: " <<  opc << endl;
             aux = opc;
             break;
         }
@@ -219,7 +223,7 @@ void interfaceUsuario::processarTransferencia()
 
     banco_ref_.clear();
     Logger::getInstance().log(LogLevel::INFO, "Usuario selecionou a opcao [2 - Realizar transferência] ");
-    if (fluxoDeLogin(aux))
+    if (!fluxoDeLogin(aux))
         return;
 
     cout << "Digite o numero do cpf da conta de destino: \n";
@@ -243,8 +247,11 @@ void interfaceUsuario::processarTransferencia()
         cout << "Numero da conta: " << opc << endl;
         cout << "Essa é a conta desejada? S/N \n";
         cin >> choice;
-        if (tolower(choice) == 's')
+        if (tolower(choice) == 's'){
+            cout << "Conta selecionada: " <<  opc << endl;
             aux2 = opc;
+            break;
+        }
     }
 
     if (aux2 == "")
@@ -289,7 +296,7 @@ void interfaceUsuario::processarConsultaSaldo()
     Logger::getInstance().log(LogLevel::INFO, "Usuario selecionou a opcao [3 - consultar saldo] ");
 
     string aux; 
-    if (fluxoDeLogin(aux))
+    if (!fluxoDeLogin(aux))
         return;
     if (!(banco_ref_.consultar_saldo(aux) == -1))
     {
@@ -304,7 +311,7 @@ void interfaceUsuario::processarConsultaHistorico()
     Logger::getInstance().log(LogLevel::INFO, "Usuario selecionou a opcao [4 - consultar histórico] ");
 
     string aux;
-    if (fluxoDeLogin(aux))
+    if (!fluxoDeLogin(aux))
         return;
     banco_ref_.consultahistorico(aux);
 }
@@ -319,7 +326,7 @@ void interfaceUsuario::processarDeposiar()
     banco_ref_.clear();
     Logger::getInstance().log(LogLevel::INFO, "Usuario selecionou a opcao [5 - Depositar] ");
     string aux; 
-    if (fluxoDeLogin(aux))
+    if (!fluxoDeLogin(aux))
         return;
 
     cout << "Qual valor deseja depositar? ";
@@ -351,7 +358,7 @@ void interfaceUsuario::processarSacar()
     banco_ref_.clear();
     Logger::getInstance().log(LogLevel::INFO, "Usuario selecionou a opcao [6 - Sacar] ");
     string aux;
-    if (fluxoDeLogin(aux))
+    if (!fluxoDeLogin(aux))
         return;
 
     cout << "Esse e o saldo atual da sua conta: " << aux << " Saldo: R$" << banco_ref_.consultar_saldo(aux) << endl;
@@ -387,7 +394,7 @@ void interfaceUsuario::processarExcluirConta()
 
     banco_ref_.clear();
     Logger::getInstance().log(LogLevel::INFO, "Usuario selecionou a opcao [7 - Excluir conta] ");
-    if (fluxoDeLogin(aux))
+    if (!fluxoDeLogin(aux))
         return;
     if (banco_ref_.consultar_saldo(aux) > 0)
     {

@@ -6,7 +6,7 @@ using namespace std;
 long long contabancaria::get_saldo() const
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para consultar saldo da conta apontada ");
-    return saldo_em_centavos.load();
+    return saldo_em_centavos;
 }
 
 bool contabancaria::creditar(long long valor)

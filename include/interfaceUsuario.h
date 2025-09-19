@@ -23,7 +23,7 @@ private:
 
 public:
     explicit interfaceUsuario(banco& b);
-    void executar();
+    bool executar();
 };
 
 

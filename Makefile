@@ -11,7 +11,7 @@ COMMON_SOURCES = $(wildcard ./src/*.cpp)
 OBJECTS = $(patsubst ./src/%.cpp,./build/obj/%.o,$(COMMON_SOURCES)) \
                  $(patsubst %.cpp,./build/obj/%.o,$(TEST_SOURCES))
 
-.PHONY: all run coverage clean
+.PHONY: all run build coverage sonar clean
 
 all: $(TEST_EXECUTABLE)
 
@@ -30,10 +30,17 @@ $(TEST_EXECUTABLE): $(OBJECTS)
 run: all
 	./$(TEST_EXECUTABLE)
 
+build:
+	build-wrapper/build-wrapper-linux-x86-64 --out-dir bw-output make all
+
+
 coverage: run
 	rm -f coverage.xml
 	gcovr --sonarqube -r $(PWD) -o coverage.xml
     # sed -i 's/version="gcovr [0-9.]*"/version="1"/' coverage.xml
+
+sonar:
+	sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="31f82343c6029d79b062d57a4f459cd55827e581" -Dsonar.cfamily.compile-commands=bw-output/compile_commands.json -Dsonar.coverageReportPaths=coverage.xml
 
 .PHONY: clean
 clean:

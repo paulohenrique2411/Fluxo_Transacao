@@ -35,14 +35,14 @@ public:
     ~banco();
     bool login(const std::string& id_conta,const std::string& senha);
     bool abrir_conta(const std::string& nome,const std::string& cpf,const std::string& senha);
-    void realizar_transferencia(const std::string &id_origem, const std::string &id_destino, long long valor);
+    bool realizar_transferencia(const std::string&  id_origem,const std::string&  id_destino, long long valor);
     long long consultar_saldo(const std::string& id_conta);
-    void consultahistorico(const std::string& id_conta);
+    bool consultahistorico(const std::string& id_conta);
     bool consulta_contas(const std::string& cpf, std::vector<std::string> &lista);
     void closedb();
     std::string gerar_id_robusto() const;
-    void depositar(const std::string& id_conta, long long valor);
-    void sacar(const std::string& id_conta, long long valor);
+    bool depositar(const std::string& id_conta, long long valor);
+    bool sacar(const std::string& id_conta, long long valor);
     bool excluir_conta(const std::string& id_conta);
     void travaConta(const std::string& conta);
     bool verificaTrava(const std::string& conta);

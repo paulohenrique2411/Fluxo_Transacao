@@ -115,28 +115,28 @@ bool banco::abrir_conta(const string& nome,const string& cpf,const string& senha
     return true;
 }
 
-void banco::realizar_transferencia(const string &id_origem, const string &id_destino, long long valor)
+bool banco::realizar_transferencia(const string& id_origem,const string&  id_destino, long long valor)
 {
     if (id_origem == id_destino)
     {
         cout << "Não é possivel realizar a transferência para a mesma conta. \n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou realizar a transferencia para a mesma conta");
-        return;
+        return false;
     }
-
+    cout << "OR" << id_origem << "DS" << id_destino << endl;
     scoped_lock<mutex> lock(mtx_contas);
 
     if (!(contas.count(id_origem)))
     {
-        cout << "Essa conta não existe, tente novamente com uma conta valida.\n";
+        cout << "A conta: " + id_origem +" não existe, tente novamente com uma conta valida.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou realizar a transferencia com uma conta invalida");
-        return;
+        return false;
     }
     if (!(contas.count(id_destino)))
     {
-        cout << "Conta destino não existe, tente novamente com uma conta valida.\n";
+        cout << "A Conta " +  id_destino +" destino não existe, tente novamente com uma conta valida.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou realizar a transferencia para uma conta invalida");
-        return;
+        return false;
     }
 
     if (contas[id_origem]->debitar(valor))
@@ -151,7 +151,7 @@ void banco::realizar_transferencia(const string &id_origem, const string &id_des
         cout << "Saldo insuficiente!!";
         Logger::getInstance().log(LogLevel::INFO, "Usuario da conta" + id_origem +
                                                       " não tinha saldo o suficiente para realizar a transferencia de R$" + to_string(valor));
-        return;
+        return false;
     }
 
     contas[id_origem]->add_historico(valor, db.getTIPO_ENVIO(), db.getData(), id_origem, id_destino);
@@ -159,6 +159,7 @@ void banco::realizar_transferencia(const string &id_origem, const string &id_des
 
     db.transferenciaAtomica(id_origem, contas[id_origem]->get_saldo(), id_destino, contas[id_destino]->get_saldo(), valor);
     Logger::getInstance().log(LogLevel::INFO, "Transferencia da conta: " + id_origem + " para a conta: " + id_destino + " com o valor: R$" + to_string(valor) + " realizado com sucesso.");
+    return true;
 }
 
 long long banco::consultar_saldo(const string& id_conta)
@@ -175,16 +176,18 @@ long long banco::consultar_saldo(const string& id_conta)
     return -1;
 }
 
-void banco::consultahistorico(const string& id_conta)
+bool banco::consultahistorico(const string& id_conta)
 {
     if (contas.count(id_conta))
     {
         contas[id_conta]->getHistorico(cout);
+        return true;
     }
     else
     {
         cout << "Essa conta não existe, tente novamente com uma conta valida.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou consultar o historico de uma conta invalida conta: " + id_conta);
+        return false;
     }
 }
 
@@ -207,13 +210,13 @@ bool banco::consulta_contas(const string& cpf, vector<string> &lista)
     }
 }
 
-void banco::depositar(const string& id_conta, long long valor)
+bool banco::depositar(const string& id_conta, long long valor)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada para Depositar valor. ");
     if (contas.count(id_conta) == 0){
         cout << "Essa conta não existe, tente novamente com uma conta valida.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou consultar o historico de uma conta invalida conta: " + id_conta);
-        return;
+        return false;
     }
     contas[id_conta]->creditar(valor);
     contas[id_conta]->add_historico(valor, db.getTIPO_DEPOSITO(), db.getData(), id_conta, "");
@@ -222,16 +225,17 @@ void banco::depositar(const string& id_conta, long long valor)
 
     cout << "Valor depositado com sucesso!";
     Logger::getInstance().log(LogLevel::INFO, "Usuario realizou o deposito na conta: " + id_conta + " no valor de R$" + to_string(valor));
+    return true;
 }
 
-void banco::sacar(const string& id_conta, long long valor)
+bool banco::sacar(const string& id_conta, long long valor)
 {
 
     if (valor > contas[id_conta]->get_saldo())
     {
         cout << "Não é possivel sacar esse valor tente novamente com um valor disponivel.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario da conta" + id_conta + " tentou sacar R$" + to_string(valor) + ", porem seu saldo nao era o suficiente");
-        return;
+        return false;
     }
 
     contas[id_conta]->debitar(valor);
@@ -241,6 +245,7 @@ void banco::sacar(const string& id_conta, long long valor)
     cout << "Saque realizado com sucesso!!\n";
     cout << "Obrigado por usar nosso banco <3";
     Logger::getInstance().log(LogLevel::INFO, "Usuario da conta: " + id_conta + " realizou o saque no valor de R$" + to_string(valor));
+    return true;
 }
 
 bool banco::excluir_conta(const std::string& id_conta)

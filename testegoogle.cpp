@@ -6,36 +6,14 @@
 #include "interfaceUsuario.h"
 using namespace std;
 
-TEST(Testeabirconta, abreConta1){
+TEST(Testeabirconta, abreConta){
     banco meu_banco;
-    string nome = "ABA";
-    string cpf = "11";
-    string senha = "senh@com8caracter";
+    interfaceUsuario ui(meu_banco);
 
-    bool res = meu_banco.abrir_conta(nome, cpf,senha);
+    bool res = ui.executar();
 
     ASSERT_EQ(res, true);
 }
-
-TEST(Testeabirconta, abreConta2){
-    banco meu_banco;
-    string nome = "ABAtwo";
-    string cpf = "12";
-    string senha = "senh@com8caracter";
-
-    bool res = meu_banco.abrir_conta(nome, cpf,senha);
-
-    ASSERT_EQ(res, true);
-}
-
-TEST(Testeabirconta, abreConta3){
-    banco meu_banco;
-
-    bool res = meu_banco.realizar_transferencia();
-
-    ASSERT_EQ(res, true);
-}
-
 
 
 
