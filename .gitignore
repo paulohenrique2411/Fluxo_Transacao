@@ -1,2 +1,5 @@
 *.o
 .vscode/
+build/
+.scannerwork/
+bw-output/
