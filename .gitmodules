@@ -1,0 +1,3 @@
+[submodule "testes/googletest"]
+	path = testes/googletest
+	url = https://github.com/google/googletest.git
