@@ -75,8 +75,8 @@ bool interfaceUsuario::fluxoDeLogin(string& aux)
         if (!banco_ref_.validaConta(cpf))
         {
             if (cont > 3)
-                return "";
-            cout << "O CPF não foi encontrado, tente outro.";
+                return false;
+            cout << "O CPF não foi encontrado, tente outro.\n";
             cont++;
             continue;
         }
@@ -108,7 +108,7 @@ bool interfaceUsuario::fluxoDeLogin(string& aux)
         return false;
     }
     if (!banco_ref_.verificaTrava(aux))
-        return "";
+        return false;
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout << "Digite a senha: ";
     cin >> senha;
@@ -232,6 +232,7 @@ void interfaceUsuario::processarTransferencia()
     while (!validador_.verificanum(cpf.c_str()))
     {
         cout << "O CPF não pode conter letras, digite o nome novamente: ";
+        cin >> cpf;
     }
     
 

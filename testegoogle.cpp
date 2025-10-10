@@ -6,7 +6,7 @@
 #include "interfaceUsuario.h"
 using namespace std;
 
-TEST(Testeabirconta, abreConta){
+TEST(Testeabirconta, Acertos){
     banco meu_banco;
     interfaceUsuario ui(meu_banco);
 
@@ -15,6 +15,14 @@ TEST(Testeabirconta, abreConta){
     ASSERT_EQ(res, true);
 }
 
+TEST(Testeabirconta, Erros){
+    banco meu_banco;
+    interfaceUsuario ui(meu_banco);
+
+    bool res = ui.executar();
+
+    ASSERT_EQ(res, true);
+}
 
 
 int main()

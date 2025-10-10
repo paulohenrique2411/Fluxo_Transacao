@@ -1,0 +1,940 @@
+[2025-09-26 13:05:59] [INFO] Chamada iniciador do banco de dados 
+[2025-09-26 13:05:59] [INFO] Banco de dados criado com sucesso 
+[2025-09-26 13:05:59] [INFO] Banco de dados iniciado com sucesso 
+[2025-09-26 13:05:59] [INFO] Banco de dados e Tabelas foram criados com sucesso 
+[2025-09-26 13:05:59] [INFO] Chamada Extracao do Banco de dados 
+[2025-09-26 13:05:59] [INFO] Inclusao de dados local realizada 
+[2025-09-26 13:05:59] [INFO] Extracao de dados do banco de dados realizada com sucesso! 
+[2025-09-26 13:05:59] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:06:03] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:06:03] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:06:19] [INFO] Chamada para criar uma conta
+[2025-09-26 13:06:19] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:06:19] [INFO] Criacao de conta realizada com sucesso conta: 17801984909643654567 Nome: Paulo CPF: 1234
+[2025-09-26 13:06:19] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:06:19] [INFO] Chamada para adicionar conta no banco de dados. 
+[2025-09-26 13:06:19] [INFO] Conta: 17801984909643654567 adicionada com sucesso na Tabela contas no banco de dados
+[2025-09-26 13:06:22] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:06:28] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:06:28] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:06:50] [INFO] Chamada para criar uma conta
+[2025-09-26 13:06:50] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:06:50] [WARNING] Usuario forneceu o Nome com numeros
+[2025-09-26 13:06:56] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:06:58] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:06:58] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:07:12] [INFO] Chamada para criar uma conta
+[2025-09-26 13:07:12] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:07:12] [WARNING] Usuario forneceu o CPF com caracteres
+[2025-09-26 13:07:17] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:07:21] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:07:21] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:07:32] [INFO] Chamada para criar uma conta
+[2025-09-26 13:07:32] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:07:32] [INFO] Usuario nao forneceu uma senha com caracter especial 
+[2025-09-26 13:07:41] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:07:42] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:07:42] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:07:53] [INFO] Chamada para criar uma conta
+[2025-09-26 13:07:53] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:07:53] [INFO] Usuario nao forneceu uma senha com caracter especial 
+[2025-09-26 13:07:56] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:08:03] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:08:03] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:08:19] [INFO] Chamada para criar uma conta
+[2025-09-26 13:08:19] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:08:19] [INFO] Criacao de conta realizada com sucesso conta: 9793175504763508472 Nome: Yasmin CPF: 4321
+[2025-09-26 13:08:19] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:08:19] [INFO] Chamada para adicionar conta no banco de dados. 
+[2025-09-26 13:08:19] [INFO] Conta: 9793175504763508472 adicionada com sucesso na Tabela contas no banco de dados
+[2025-09-26 13:08:21] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:08:22] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:08:22] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:08:37] [INFO] Chamada para consultar contas disponiveis com CPF: 1
+[2025-09-26 13:08:37] [WARNING] CPF consultado nao contem conta bancaria cadastrada
+[2025-09-26 13:08:37] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:08:41] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:08:41] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:08:51] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:08:51] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:08:53] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:08:56] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:08:56] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:08:57] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:08:57] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:08:59] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:09:04] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:09:04] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:09:04] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:09:08] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:09:08] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:09:08] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:09:08] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:09:08] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:09:08] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:09:09] [WARNING] Chamada para travar a conta: 17801984909643654567
+[2025-09-26 13:09:16] [INFO] Chamada para consultar contas disponiveis com CPF: 1
+[2025-09-26 13:09:16] [WARNING] CPF consultado nao contem conta bancaria cadastrada
+[2025-09-26 13:09:16] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:09:21] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:09:21] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:09:22] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:09:22] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:09:24] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:09:24] [WARNING] Trava da conta: 17801984909643654567 foi desativada
+[2025-09-26 13:09:30] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:09:30] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:09:30] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:09:37] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:09:37] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:09:49] [WARNING] Usuario tentou realizar a transferencia para a mesma conta
+[2025-09-26 13:09:49] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:10:10] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:10:10] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:10:13] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:10:13] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:10:16] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:10:20] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:10:20] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:10:21] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:10:26] [INFO] Chamada para consultar contas disponiveis com CPF: 4321
+[2025-09-26 13:10:26] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:10:40] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:10:40] [WARNING] O valor não foi debitado do usuario 
+[2025-09-26 13:10:40] [INFO] Usuario da conta17801984909643654567 não tinha saldo o suficiente para realizar a transferencia de R$1000000000
+[2025-09-26 13:10:40] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:10:45] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:10:45] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:10:49] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:10:49] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:10:51] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:10:53] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:10:53] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:10:53] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:10:57] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:10:57] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:10:58] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:11:01] [INFO] Chamada para consultar contas disponiveis com CPF: 4321
+[2025-09-26 13:11:01] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:11:05] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:11:05] [INFO] Chamada para creditar o valor da conta (true) 
+[2025-09-26 13:11:05] [INFO] usuario realizou uma transacao da conta: 17801984909643654567 para a conta: 9793175504763508472 no valor de: R$10
+[2025-09-26 13:11:05] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:11:05] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:11:05] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:11:05] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:11:05] [INFO] Chamada transferencia Atomica no banco de dados 
+[2025-09-26 13:11:05] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:11:05] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:11:05] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:11:05] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:11:05] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:11:05] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:11:05] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:11:05] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:11:05] [INFO] Transferencia atomica da conta 17801984909643654567 para a conta 9793175504763508472realizada com sucesso. 
+[2025-09-26 13:11:05] [INFO] Transferencia da conta: 17801984909643654567 para a conta: 9793175504763508472 com o valor: R$10 realizado com sucesso.
+[2025-09-26 13:11:05] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:11:12] [INFO] ario forneceu uma entrada: 
+[2025-09-26 13:11:12] [INFO] Usuario selecionou a opcao [3 - consultar saldo] 
+[2025-09-26 13:11:16] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:11:16] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:11:21] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:11:22] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:11:22] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:11:22] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:11:22] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:11:22] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:11:23] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:11:23] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:11:23] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:11:23] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:11:23] [WARNING] Chamada para travar a conta: 17801984909643654567
+[2025-09-26 13:11:23] [WARNING] Usuario tentou consultar o saldo de uma conta invalida conta: 
+[2025-09-26 13:11:23] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:11:28] [INFO] ario forneceu uma entrada: 
+[2025-09-26 13:11:28] [INFO] Usuario selecionou a opcao [3 - consultar saldo] 
+[2025-09-26 13:11:29] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:11:29] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:11:30] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:11:30] [WARNING] A conta que o usuario esta tentando acessar esta temporariamente travada.
+[2025-09-26 13:11:30] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:11:30] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:11:30] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:11:45] [INFO] rio forneceu uma entrada: 
+[2025-09-26 13:11:45] [INFO] Usuario selecionou a opcao [4 - consultar histórico] 
+[2025-09-26 13:11:47] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:11:47] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:11:48] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:11:48] [WARNING] Trava da conta: 17801984909643654567 foi desativada
+[2025-09-26 13:11:52] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:11:52] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:11:53] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:11:53] [INFO] Chamada de consulta historico da conta apontada.
+[2025-09-26 13:11:53] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:11:57] [INFO] rio forneceu uma entrada: 
+[2025-09-26 13:11:57] [INFO] Usuario selecionou a opcao [4 - consultar histórico] 
+[2025-09-26 13:12:01] [WARNING] Usuario tentou consultar o historico de uma conta invalida conta: 
+[2025-09-26 13:12:01] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:12:07] [INFO] io forneceu uma entrada: 
+[2025-09-26 13:12:07] [INFO] Usuario selecionou a opcao [5 - Depositar] 
+[2025-09-26 13:12:10] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:12:10] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:12:13] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:12:13] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:12:13] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:12:14] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:12:17] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:12:17] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:12:17] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:12:23] [INFO] Chamada para Depositar valor. 
+[2025-09-26 13:12:23] [INFO] Chamada para creditar o valor da conta (true) 
+[2025-09-26 13:12:23] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:12:23] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:12:23] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:12:23] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:12:23] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:12:23] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:12:23] [INFO] Usuario realizou o deposito na conta: 17801984909643654567 no valor de R$10000
+[2025-09-26 13:12:23] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:12:28] [INFO] o forneceu uma entrada: 
+[2025-09-26 13:12:28] [INFO] Usuario selecionou a opcao [6 - Sacar] 
+[2025-09-26 13:12:32] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:12:32] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:12:34] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:12:38] [INFO] o forneceu uma entrada: 
+[2025-09-26 13:12:38] [INFO] Usuario selecionou a opcao [6 - Sacar] 
+[2025-09-26 13:12:39] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:12:39] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:12:40] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:12:48] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:12:48] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:12:48] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:12:48] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:12:51] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:12:51] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:12:51] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:12:51] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:12:51] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:12:51] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:12:51] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:12:51] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:12:51] [INFO] Usuario da conta: 17801984909643654567 realizou o saque no valor de R$10
+[2025-09-26 13:12:51] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:12:55] [INFO]  forneceu uma entrada: 
+[2025-09-26 13:12:55] [INFO] Usuario selecionou a opcao [7 - Excluir conta] 
+[2025-09-26 13:13:03] [WARNING] Usuario tentou consultar o saldo de uma conta invalida conta: 
+[2025-09-26 13:13:03] [INFO] Chamada para apagar conta do usuario 
+[2025-09-26 13:13:03] [INFO] Chamada para excluir conta do banco de dados 
+[2025-09-26 13:13:03] [INFO] Chamada para excluir conta do banco de dados. 
+[2025-09-26 13:13:03] [INFO] Chamada para excluir historico do banco de dados
+[2025-09-26 13:13:03] [INFO] Historico da conta excluido do banco de dados com sucesso 
+[2025-09-26 13:13:03] [INFO] Usuario nao possuia saldo na conta  a conta sera exluida
+[2025-09-26 13:13:03] [INFO] Conta  excluida do banco de dados com sucesso.
+[2025-09-26 13:15:50] [INFO] Chamada iniciador do banco de dados 
+[2025-09-26 13:15:50] [INFO] Banco de dados criado com sucesso 
+[2025-09-26 13:15:50] [INFO] Banco de dados iniciado com sucesso 
+[2025-09-26 13:15:50] [INFO] Banco de dados e Tabelas foram criados com sucesso 
+[2025-09-26 13:15:50] [INFO] Chamada Extracao do Banco de dados 
+[2025-09-26 13:15:50] [INFO] Inclusao de dados local realizada 
+[2025-09-26 13:15:50] [INFO] Extracao de dados do banco de dados realizada com sucesso! 
+[2025-09-26 13:15:50] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:15:56] [INFO]  forneceu uma entrada: 
+[2025-09-26 13:15:56] [INFO] Usuario selecionou a opcao [7 - Excluir conta] 
+[2025-09-26 13:15:57] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:15:57] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:16:03] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:16:07] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:16:07] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:16:08] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:16:08] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:16:08] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:16:08] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:16:12] [INFO]  forneceu uma entrada: 
+[2025-09-26 13:16:12] [INFO] Usuario selecionou a opcao [7 - Excluir conta] 
+[2025-09-26 13:16:13] [INFO] Chamada para consultar contas disponiveis com CPF: 4321
+[2025-09-26 13:16:13] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:16:14] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:16:17] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:16:17] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:16:17] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:16:24] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:16:24] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:16:24] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:16:24] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:16:24] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:16:24] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:16:35] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:16:35] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:16:55] [INFO] Chamada para criar uma conta
+[2025-09-26 13:16:55] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:16:55] [WARNING] Usuario forneceu o CPF com caracteres
+[2025-09-26 13:16:56] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:16:58] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:16:58] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:17:19] [INFO] Chamada para criar uma conta
+[2025-09-26 13:17:19] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:17:19] [WARNING] Usuario forneceu o Nome com numeros
+[2025-09-26 13:17:21] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:17:27] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:17:27] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:17:37] [INFO] Chamada para criar uma conta
+[2025-09-26 13:17:37] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:17:37] [INFO] Usuario nao forneceu uma senha com caracter especial 
+[2025-09-26 13:17:38] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:17:39] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:17:40] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:17:58] [INFO] Chamada para criar uma conta
+[2025-09-26 13:17:58] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:17:58] [INFO] Usuario nao forneceu uma senha com caracter especial 
+[2025-09-26 13:18:06] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:18:08] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:18:08] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:18:23] [INFO] Chamada para criar uma conta
+[2025-09-26 13:18:23] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:18:23] [INFO] Criacao de conta realizada com sucesso conta: 17415757528916504646 Nome: PH CPF: 1111
+[2025-09-26 13:18:23] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:18:23] [INFO] Chamada para adicionar conta no banco de dados. 
+[2025-09-26 13:18:23] [INFO] Conta: 17415757528916504646 adicionada com sucesso na Tabela contas no banco de dados
+[2025-09-26 13:18:27] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:18:29] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:18:29] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:18:34] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:18:37] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:18:37] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:18:40] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:18:40] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:18:42] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:18:44] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:18:44] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:18:47] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:18:47] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:18:49] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:18:53] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:18:53] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:18:53] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:18:53] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:18:53] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:18:53] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:18:53] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:18:53] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:18:54] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:18:54] [WARNING] Chamada para travar a conta: 17801984909643654567
+[2025-09-26 13:18:57] [INFO] Chamada para consultar contas disponiveis com CPF: 11
+[2025-09-26 13:18:57] [WARNING] CPF consultado nao contem conta bancaria cadastrada
+[2025-09-26 13:18:57] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:19:00] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:19:00] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:19:02] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:19:02] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:19:03] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:19:03] [WARNING] A conta que o usuario esta tentando acessar esta temporariamente travada.
+[2025-09-26 13:19:03] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:19:08] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:19:08] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:19:11] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:19:11] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:19:12] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:19:12] [WARNING] Trava da conta: 17801984909643654567 foi desativada
+[2025-09-26 13:19:17] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:19:17] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:19:17] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:19:21] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:19:21] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:19:38] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:19:38] [WARNING] O valor não foi debitado do usuario 
+[2025-09-26 13:19:38] [INFO] Usuario da conta17801984909643654567 não tinha saldo o suficiente para realizar a transferencia de R$1000000000000000000
+[2025-09-26 13:19:38] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:19:41] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:19:41] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:19:43] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:19:43] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:19:44] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:19:48] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:19:48] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:19:48] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:19:54] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:19:54] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:20:02] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:20:02] [INFO] Chamada para creditar o valor da conta (true) 
+[2025-09-26 13:20:02] [INFO] usuario realizou uma transacao da conta: 17801984909643654567 para a conta: 17415757528916504646 no valor de: R$900
+[2025-09-26 13:20:02] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:20:02] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:20:02] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:20:02] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:20:02] [INFO] Chamada transferencia Atomica no banco de dados 
+[2025-09-26 13:20:02] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:20:02] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:20:02] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:20:02] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:20:02] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:20:02] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:20:02] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:20:02] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:20:02] [INFO] Transferencia atomica da conta 17801984909643654567 para a conta 17415757528916504646realizada com sucesso. 
+[2025-09-26 13:20:02] [INFO] Transferencia da conta: 17801984909643654567 para a conta: 17415757528916504646 com o valor: R$900 realizado com sucesso.
+[2025-09-26 13:20:02] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:20:05] [INFO] ario forneceu uma entrada: 
+[2025-09-26 13:20:05] [INFO] Usuario selecionou a opcao [3 - consultar saldo] 
+[2025-09-26 13:20:06] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:20:06] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:20:07] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:20:12] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:20:12] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:20:13] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:20:13] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:20:13] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:20:13] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:20:24] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:20:24] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:20:25] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:20:25] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:20:27] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:20:31] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:20:31] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:20:31] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:20:35] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:20:35] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:20:39] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:20:39] [INFO] Chamada para creditar o valor da conta (true) 
+[2025-09-26 13:20:39] [INFO] usuario realizou uma transacao da conta: 17801984909643654567 para a conta: 17415757528916504646 no valor de: R$9090
+[2025-09-26 13:20:39] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:20:39] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:20:39] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:20:39] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:20:39] [INFO] Chamada transferencia Atomica no banco de dados 
+[2025-09-26 13:20:39] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:20:39] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:20:39] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:20:39] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:20:39] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:20:39] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:20:39] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:20:39] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:20:39] [INFO] Transferencia atomica da conta 17801984909643654567 para a conta 17415757528916504646realizada com sucesso. 
+[2025-09-26 13:20:39] [INFO] Transferencia da conta: 17801984909643654567 para a conta: 17415757528916504646 com o valor: R$9090 realizado com sucesso.
+[2025-09-26 13:20:39] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:20:44] [INFO] ario forneceu uma entrada: 
+[2025-09-26 13:20:44] [INFO] Usuario selecionou a opcao [3 - consultar saldo] 
+[2025-09-26 13:20:47] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:20:47] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:20:48] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:20:52] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:20:52] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:20:52] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:20:52] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:20:52] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:20:52] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:20:56] [INFO] rio forneceu uma entrada: 
+[2025-09-26 13:20:56] [INFO] Usuario selecionou a opcao [4 - consultar histórico] 
+[2025-09-26 13:21:00] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:21:00] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:21:01] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:21:05] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:21:05] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:21:05] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:21:05] [INFO] Chamada de consulta historico da conta apontada.
+[2025-09-26 13:21:05] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:21:10] [INFO] io forneceu uma entrada: 
+[2025-09-26 13:21:10] [INFO] Usuario selecionou a opcao [5 - Depositar] 
+[2025-09-26 13:21:12] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:21:12] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:21:13] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:21:18] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:21:18] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:21:18] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:21:26] [INFO] Chamada para Depositar valor. 
+[2025-09-26 13:21:26] [INFO] Chamada para creditar o valor da conta (true) 
+[2025-09-26 13:21:26] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:21:26] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:21:26] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:21:26] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:21:26] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:21:26] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:21:26] [INFO] Usuario realizou o deposito na conta: 17415757528916504646 no valor de R$100000
+[2025-09-26 13:21:26] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:21:29] [INFO] o forneceu uma entrada: 
+[2025-09-26 13:21:29] [INFO] Usuario selecionou a opcao [6 - Sacar] 
+[2025-09-26 13:21:33] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:21:33] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:21:35] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:21:40] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:21:40] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:21:40] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:21:40] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:21:47] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:21:47] [WARNING] Usuario da conta17415757528916504646 tentou sacar R$100000000000000, porem seu saldo nao era o suficiente
+[2025-09-26 13:21:47] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:21:49] [INFO] o forneceu uma entrada: 
+[2025-09-26 13:21:49] [INFO] Usuario selecionou a opcao [6 - Sacar] 
+[2025-09-26 13:21:53] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:21:53] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:21:56] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:21:59] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:21:59] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:21:59] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:21:59] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:22:02] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:22:02] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:22:02] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:22:02] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:22:02] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:22:02] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:22:02] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:22:03] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:22:03] [INFO] Usuario da conta: 17415757528916504646 realizou o saque no valor de R$110000
+[2025-09-26 13:22:03] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:22:07] [INFO]  forneceu uma entrada: 
+[2025-09-26 13:22:07] [INFO] Usuario selecionou a opcao [7 - Excluir conta] 
+[2025-09-26 13:22:11] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:22:11] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:22:14] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:22:20] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:22:20] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:22:20] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:22:20] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:22:20] [INFO] Chamada para apagar conta do usuario 
+[2025-09-26 13:22:20] [INFO] Chamada para excluir conta do banco de dados 
+[2025-09-26 13:22:20] [INFO] Chamada para excluir conta do banco de dados. 
+[2025-09-26 13:22:20] [INFO] Chamada para excluir historico do banco de dados
+[2025-09-26 13:22:20] [INFO] Historico da conta17801984909643654567 excluido do banco de dados com sucesso 
+[2025-09-26 13:22:20] [INFO] Usuario nao possuia saldo na conta 17801984909643654567 a conta sera exluida
+[2025-09-26 13:22:20] [INFO] Conta 17801984909643654567 excluida do banco de dados com sucesso.
+[2025-09-26 13:22:20] [INFO] Conta bancaria excluida do map de clientes
+[2025-09-26 13:22:20] [INFO] Conta bancaria excluida do map de contas
+[2025-09-26 13:22:20] [INFO] Usuario da conta: 17801984909643654567 foi excluido com sucesso
+[2025-09-26 13:22:20] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:22:25] [INFO] forneceu uma entrada: 
+[2025-09-26 13:22:25] [INFO] Chamada para finalizar o banco de dados. 
+[2025-09-26 13:29:08] [INFO] Chamada iniciador do banco de dados 
+[2025-09-26 13:29:08] [INFO] Banco de dados criado com sucesso 
+[2025-09-26 13:29:08] [INFO] Banco de dados iniciado com sucesso 
+[2025-09-26 13:29:08] [INFO] Banco de dados e Tabelas foram criados com sucesso 
+[2025-09-26 13:29:08] [INFO] Chamada Extracao do Banco de dados 
+[2025-09-26 13:29:08] [INFO] Inclusao de dados local realizada 
+[2025-09-26 13:29:08] [INFO] Extracao de dados do banco de dados realizada com sucesso! 
+[2025-09-26 13:29:08] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:29:10] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:29:10] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:29:27] [INFO] Chamada para criar uma conta
+[2025-09-26 13:29:27] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:29:27] [WARNING] Usuario forneceu o Nome com numeros
+[2025-09-26 13:29:39] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:29:42] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:29:42] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:29:57] [INFO] Chamada para criar uma conta
+[2025-09-26 13:29:57] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:29:57] [WARNING] Usuario forneceu o CPF com caracteres
+[2025-09-26 13:29:59] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:30:00] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:30:00] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:30:22] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:30:24] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:30:24] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:30:38] [INFO] Chamada para alterar nome no banco de dados.
+[2025-09-26 13:30:38] [INFO] Nome do usuario do CPF 1111 foi alterado com sucesso no banco de dados
+[2025-09-26 13:30:48] [INFO] Chamada para criar uma conta
+[2025-09-26 13:30:48] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:30:48] [INFO] Criacao de conta realizada com sucesso conta: 12544129845834939935 Nome: PH CPF: 1111
+[2025-09-26 13:30:48] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:30:48] [INFO] Chamada para adicionar conta no banco de dados. 
+[2025-09-26 13:30:48] [INFO] Conta: 12544129845834939935 adicionada com sucesso na Tabela contas no banco de dados
+[2025-09-26 13:31:03] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:31:05] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:31:05] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:31:23] [INFO] Chamada para criar uma conta
+[2025-09-26 13:31:23] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:31:23] [INFO] Criacao de conta realizada com sucesso conta: 3726568952868349076 Nome: PH CPF: 1111
+[2025-09-26 13:31:23] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:31:23] [INFO] Chamada para adicionar conta no banco de dados. 
+[2025-09-26 13:31:24] [INFO] Conta: 3726568952868349076 adicionada com sucesso na Tabela contas no banco de dados
+[2025-09-26 13:31:25] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:31:26] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:31:26] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:31:41] [INFO] Chamada para criar uma conta
+[2025-09-26 13:31:41] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:31:41] [INFO] Usuario nao forneceu uma senha com caracter especial 
+[2025-09-26 13:31:43] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:31:43] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:31:43] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:31:53] [INFO] Chamada para criar uma conta
+[2025-09-26 13:31:53] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:31:53] [INFO] Usuario nao forneceu uma senha com caracter especial 
+[2025-09-26 13:31:55] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:32:01] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:32:01] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:32:14] [INFO] Chamada para criar uma conta
+[2025-09-26 13:32:14] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:32:14] [INFO] Criacao de conta realizada com sucesso conta: 8637372242415409338 Nome: Paulo CPF: 1234
+[2025-09-26 13:32:14] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:32:14] [INFO] Chamada para adicionar conta no banco de dados. 
+[2025-09-26 13:32:14] [INFO] Conta: 8637372242415409338 adicionada com sucesso na Tabela contas no banco de dados
+[2025-09-26 13:32:16] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:32:18] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:32:18] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:32:21] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:32:21] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:32:24] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:32:27] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:32:27] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:32:29] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:32:29] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:32:31] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:32:33] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:32:33] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:32:33] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:32:33] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:32:33] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:32:33] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:32:34] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:32:34] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:32:34] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:32:34] [WARNING] Chamada para travar a conta: 8637372242415409338
+[2025-09-26 13:32:36] [INFO] Chamada para consultar contas disponiveis com CPF: 1
+[2025-09-26 13:32:36] [WARNING] CPF consultado nao contem conta bancaria cadastrada
+[2025-09-26 13:32:36] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:32:38] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:32:38] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:32:39] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:32:39] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:32:40] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:32:40] [WARNING] A conta que o usuario esta tentando acessar esta temporariamente travada.
+[2025-09-26 13:32:40] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:32:42] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:32:42] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:32:44] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:32:44] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:32:45] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:32:45] [WARNING] Trava da conta: 8637372242415409338 foi desativada
+[2025-09-26 13:32:49] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:32:49] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:32:50] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:37:45] [INFO] Chamada iniciador do banco de dados 
+[2025-09-26 13:37:45] [INFO] Banco de dados criado com sucesso 
+[2025-09-26 13:37:45] [INFO] Banco de dados iniciado com sucesso 
+[2025-09-26 13:37:45] [INFO] Banco de dados e Tabelas foram criados com sucesso 
+[2025-09-26 13:37:45] [INFO] Chamada Extracao do Banco de dados 
+[2025-09-26 13:37:45] [INFO] Inclusao de dados local realizada 
+[2025-09-26 13:37:45] [INFO] Extracao de dados do banco de dados realizada com sucesso! 
+[2025-09-26 13:37:45] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:38:24] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:38:24] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:38:37] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:38:39] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:38:39] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:38:50] [INFO] Chamada para alterar nome no banco de dados.
+[2025-09-26 13:38:50] [INFO] Nome do usuario do CPF 1111 foi alterado com sucesso no banco de dados
+[2025-09-26 13:39:02] [INFO] Chamada para criar uma conta
+[2025-09-26 13:39:02] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:39:02] [INFO] Criacao de conta realizada com sucesso conta: 1288048374759217380 Nome: PH CPF: 1111
+[2025-09-26 13:39:02] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:39:02] [INFO] Chamada para adicionar conta no banco de dados. 
+[2025-09-26 13:39:02] [INFO] Conta: 1288048374759217380 adicionada com sucesso na Tabela contas no banco de dados
+[2025-09-26 13:39:12] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:39:14] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:39:14] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:39:32] [INFO] Chamada para criar uma conta
+[2025-09-26 13:39:32] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:39:32] [INFO] Criacao de conta realizada com sucesso conta: 17603481625650694432 Nome: PH CPF: 1111
+[2025-09-26 13:39:32] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:39:32] [INFO] Chamada para adicionar conta no banco de dados. 
+[2025-09-26 13:39:32] [INFO] Conta: 17603481625650694432 adicionada com sucesso na Tabela contas no banco de dados
+[2025-09-26 13:39:35] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:39:38] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:39:38] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:39:41] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:39:41] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:39:44] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:39:48] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:39:48] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:39:48] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:40:00] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:40:00] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:40:00] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:40:03] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:40:03] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:40:11] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:40:11] [WARNING] O valor não foi debitado do usuario 
+[2025-09-26 13:40:11] [INFO] Usuario da conta17415757528916504646 não tinha saldo o suficiente para realizar a transferencia de R$10
+[2025-09-26 13:40:11] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:40:23] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:40:23] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:40:26] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:40:26] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:40:28] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:40:32] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:40:32] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:40:32] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:40:39] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:40:39] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:40:42] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:40:42] [WARNING] O valor não foi debitado do usuario 
+[2025-09-26 13:40:42] [INFO] Usuario da conta17415757528916504646 não tinha saldo o suficiente para realizar a transferencia de R$10
+[2025-09-26 13:40:42] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:40:53] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:40:53] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:40:55] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:40:55] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:40:57] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:41:02] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:41:02] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:41:02] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:41:07] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:41:07] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:41:10] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:41:10] [INFO] Chamada para creditar o valor da conta (true) 
+[2025-09-26 13:41:10] [INFO] usuario realizou uma transacao da conta: 12544129845834939935 para a conta: 8637372242415409338 no valor de: R$10
+[2025-09-26 13:41:10] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:41:10] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:41:10] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:41:10] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:41:10] [INFO] Chamada transferencia Atomica no banco de dados 
+[2025-09-26 13:41:10] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:41:10] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:41:10] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:41:10] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:41:10] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:41:10] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:41:10] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:41:10] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:41:10] [INFO] Transferencia atomica da conta 12544129845834939935 para a conta 8637372242415409338realizada com sucesso. 
+[2025-09-26 13:41:10] [INFO] Transferencia da conta: 12544129845834939935 para a conta: 8637372242415409338 com o valor: R$10 realizado com sucesso.
+[2025-09-26 13:41:10] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:41:15] [INFO] ario forneceu uma entrada: 
+[2025-09-26 13:41:15] [INFO] Usuario selecionou a opcao [3 - consultar saldo] 
+[2025-09-26 13:41:17] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:41:17] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:41:18] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:41:23] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:41:23] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:41:23] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:41:23] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:41:23] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:41:23] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:41:28] [INFO] rio forneceu uma entrada: 
+[2025-09-26 13:41:28] [INFO] Usuario selecionou a opcao [4 - consultar histórico] 
+[2025-09-26 13:41:32] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:41:32] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:41:33] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:41:36] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:41:36] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:41:36] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:41:36] [INFO] Chamada de consulta historico da conta apontada.
+[2025-09-26 13:41:36] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:41:41] [INFO] io forneceu uma entrada: 
+[2025-09-26 13:41:41] [INFO] Usuario selecionou a opcao [5 - Depositar] 
+[2025-09-26 13:41:45] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:41:45] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:41:53] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:41:58] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:41:58] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:41:58] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:41:59] [INFO] Chamada para Depositar valor. 
+[2025-09-26 13:41:59] [INFO] Chamada para creditar o valor da conta (true) 
+[2025-09-26 13:41:59] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:41:59] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:41:59] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:41:59] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:41:59] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:41:59] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:41:59] [INFO] Usuario realizou o deposito na conta: 17415757528916504646 no valor de R$10
+[2025-09-26 13:41:59] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:42:04] [INFO] o forneceu uma entrada: 
+[2025-09-26 13:42:04] [INFO] Usuario selecionou a opcao [6 - Sacar] 
+[2025-09-26 13:42:06] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:42:06] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:42:07] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:42:08] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:42:08] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:42:08] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:42:13] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:42:13] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:42:14] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:42:14] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:42:15] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:42:15] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:42:15] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:42:15] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:42:15] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:42:15] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:42:15] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:42:15] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:42:15] [INFO] Usuario da conta: 17415757528916504646 realizou o saque no valor de R$10
+[2025-09-26 13:42:15] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:42:20] [INFO]  forneceu uma entrada: 
+[2025-09-26 13:42:20] [INFO] Usuario selecionou a opcao [7 - Excluir conta] 
+[2025-09-26 13:42:22] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:42:22] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:42:23] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:42:27] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:42:27] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:42:27] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:42:27] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:42:27] [INFO] Chamada para apagar conta do usuario 
+[2025-09-26 13:42:27] [INFO] Chamada para excluir conta do banco de dados 
+[2025-09-26 13:42:27] [INFO] Chamada para excluir conta do banco de dados. 
+[2025-09-26 13:42:27] [INFO] Chamada para excluir historico do banco de dados
+[2025-09-26 13:42:27] [INFO] Historico da conta17415757528916504646 excluido do banco de dados com sucesso 
+[2025-09-26 13:42:27] [INFO] Usuario nao possuia saldo na conta 17415757528916504646 a conta sera exluida
+[2025-09-26 13:42:27] [INFO] Conta 17415757528916504646 excluida do banco de dados com sucesso.
+[2025-09-26 13:42:27] [INFO] Conta bancaria excluida do map de clientes
+[2025-09-26 13:42:27] [INFO] Conta bancaria excluida do map de contas
+[2025-09-26 13:42:27] [INFO] Usuario da conta: 17415757528916504646 foi excluido com sucesso
+[2025-09-26 13:42:27] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:42:29] [INFO] forneceu uma entrada: 
+[2025-09-26 13:42:29] [INFO] Chamada para finalizar o banco de dados. 
+[2025-09-26 13:42:29] [INFO] Chamada iniciador do banco de dados 
+[2025-09-26 13:42:29] [INFO] Banco de dados criado com sucesso 
+[2025-09-26 13:42:29] [INFO] Banco de dados iniciado com sucesso 
+[2025-09-26 13:42:29] [INFO] Banco de dados e Tabelas foram criados com sucesso 
+[2025-09-26 13:42:29] [INFO] Chamada Extracao do Banco de dados 
+[2025-09-26 13:42:29] [INFO] Inclusao de dados local realizada 
+[2025-09-26 13:42:29] [INFO] Extracao de dados do banco de dados realizada com sucesso! 
+[2025-09-26 13:42:29] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:42:37] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:42:37] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:42:49] [INFO] Chamada para criar uma conta
+[2025-09-26 13:42:49] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:42:49] [WARNING] Usuario forneceu o CPF com caracteres
+[2025-09-26 13:42:53] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:42:54] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:42:54] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:43:08] [INFO] Chamada para criar uma conta
+[2025-09-26 13:43:08] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:43:08] [WARNING] Usuario forneceu o Nome com numeros
+[2025-09-26 13:43:11] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:43:12] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:43:12] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:43:18] [INFO] Chamada para criar uma conta
+[2025-09-26 13:43:18] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:43:18] [INFO] Usuario nao forneceu uma senha com caracter especial 
+[2025-09-26 13:43:21] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:43:22] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:43:22] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:43:35] [INFO] Chamada para criar uma conta
+[2025-09-26 13:43:35] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:43:35] [INFO] Usuario nao forneceu uma senha com caracter especial 
+[2025-09-26 13:43:37] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:43:40] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:43:40] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:43:46] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:43:46] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:43:51] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:43:53] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:43:53] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:43:55] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:43:55] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:43:57] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:43:59] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:43:59] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:43:59] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:44:00] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:44:00] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:44:00] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:44:00] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:44:00] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:44:00] [WARNING] Usuario informou a senha incorreta
+[2025-09-26 13:44:00] [WARNING] Chamada para travar a conta: 12544129845834939935
+[2025-09-26 13:44:03] [INFO] Chamada para consultar contas disponiveis com CPF: 1
+[2025-09-26 13:44:03] [WARNING] CPF consultado nao contem conta bancaria cadastrada
+[2025-09-26 13:44:03] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:44:05] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:44:05] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:44:06] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:44:06] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:44:07] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:44:07] [WARNING] A conta que o usuario esta tentando acessar esta temporariamente travada.
+[2025-09-26 13:44:07] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:44:12] [INFO] suario forneceu uma entrada: 
+[2025-09-26 13:44:12] [INFO] Usuario selecionou a opcao [1 - abrir conta] 
+[2025-09-26 13:44:24] [INFO] Chamada para criar uma conta
+[2025-09-26 13:44:24] [INFO] Chamada para criar id_conta aleatorio 
+[2025-09-26 13:44:24] [INFO] Usuario nao forneceu uma senha com caracter especial 
+[2025-09-26 13:44:24] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:44:27] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:44:27] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:44:29] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:44:29] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:44:30] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:44:30] [WARNING] Trava da conta: 12544129845834939935 foi desativada
+[2025-09-26 13:44:37] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:44:37] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:44:37] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:44:40] [INFO] Chamada para consultar contas disponiveis com CPF: 5555
+[2025-09-26 13:44:40] [WARNING] CPF consultado nao contem conta bancaria cadastrada
+[2025-09-26 13:44:40] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:44:45] [INFO] uario forneceu uma entrada: 
+[2025-09-26 13:44:45] [INFO] Usuario selecionou a opcao [2 - Realizar transferência] 
+[2025-09-26 13:44:47] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:44:47] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:44:49] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:44:53] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:44:53] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:44:53] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:44:57] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:44:57] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:45:03] [INFO] Chamada para debitar o valor da conta apontada 
+[2025-09-26 13:45:03] [WARNING] O valor não foi debitado do usuario 
+[2025-09-26 13:45:03] [INFO] Usuario da conta12544129845834939935 não tinha saldo o suficiente para realizar a transferencia de R$9223372036854775807
+[2025-09-26 13:45:03] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:45:03] [WARNING] uario forneceu uma entrada invalida 
+[2025-09-26 13:45:03] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:45:10] [INFO] ario forneceu uma entrada: 
+[2025-09-26 13:45:10] [INFO] Usuario selecionou a opcao [3 - consultar saldo] 
+[2025-09-26 13:45:13] [INFO] Chamada para consultar contas disponiveis com CPF: 1234
+[2025-09-26 13:45:13] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:45:15] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:45:15] [WARNING] Usuario forneceu uma entrada invalida 
+[2025-09-26 13:45:15] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:45:28] [INFO] rio forneceu uma entrada: 
+[2025-09-26 13:45:28] [INFO] Usuario selecionou a opcao [4 - consultar histórico] 
+[2025-09-26 13:45:30] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:45:30] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:45:32] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:45:40] [INFO] Usuario forneceu uma entrada: 
+[2025-09-26 13:45:40] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:45:41] [INFO] Usuario forneceu uma entrada: 
+[2025-09-26 13:45:41] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:45:46] [INFO] io forneceu uma entrada: 
+[2025-09-26 13:45:46] [INFO] Usuario selecionou a opcao [5 - Depositar] 
+[2025-09-26 13:45:49] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:45:49] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:45:51] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:45:54] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:45:54] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:45:54] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:46:10] [INFO] Chamada para Depositar valor. 
+[2025-09-26 13:46:10] [INFO] Chamada para creditar o valor da conta (true) 
+[2025-09-26 13:46:10] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:46:10] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:46:10] [INFO] Chamada de transferencia no banco de dados. 
+[2025-09-26 13:46:10] [INFO] Chamada para obter a data e hora atual (true)
+[2025-09-26 13:46:10] [INFO] Chamada para adicionar dados na tabela historico do banco de dados 
+[2025-09-26 13:46:10] [INFO] Dados adicionados a Tabela Historico no banco de dados realizada com sucesso 
+[2025-09-26 13:46:10] [INFO] Usuario realizou o deposito na conta: 12544129845834939935 no valor de R$110000
+[2025-09-26 13:46:10] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:46:20] [INFO] o forneceu uma entrada: 
+[2025-09-26 13:46:20] [INFO] Usuario selecionou a opcao [6 - Sacar] 
+[2025-09-26 13:46:22] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:46:22] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:46:25] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:46:30] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:46:30] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:46:30] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:46:30] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:46:35] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:46:35] [WARNING] Usuario da conta12544129845834939935 tentou sacar R$1000000000000000000, porem seu saldo nao era o suficiente
+[2025-09-26 13:46:35] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:47:20] [INFO]  forneceu uma entrada: 
+[2025-09-26 13:47:20] [INFO] Usuario selecionou a opcao [7 - Excluir conta] 
+[2025-09-26 13:47:23] [INFO] Chamada para consultar contas disponiveis com CPF: 1111
+[2025-09-26 13:47:23] [INFO] CPF consultado contem conta bancaria cadastrada
+[2025-09-26 13:47:28] [INFO] Chamada para verificar se a conta esta travada
+[2025-09-26 13:47:36] [INFO] Chamada para validar se a senha está correta
+[2025-09-26 13:47:36] [INFO] Chamada consulta de hash no banco de dados 
+[2025-09-26 13:47:36] [INFO] Senha informada pelo usuario estava correta 
+[2025-09-26 13:47:36] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:47:36] [INFO] Chamada para consultar saldo da conta apontada 
+[2025-09-26 13:47:36] [INFO] Solicitado ao usuario uma entrada
+[2025-09-26 13:47:46] [INFO] forneceu uma entrada: 
+[2025-09-26 13:47:46] [INFO] Chamada para finalizar o banco de dados. 
