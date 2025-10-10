@@ -44,5 +44,4 @@ sonar:
 
 .PHONY: clean
 clean:
-	rm -f $(TEST_EXECUTABLE) 
-	rm -rf ./build
+	rm -rf ./build $(TEST_EXECUTABLE) coverage.* *.o
