@@ -5,6 +5,6 @@ build/
 bw-output/
 *.db
 *.log
-main-arq/main
+/fluxo_transacao
 runTests
 coverage.*
