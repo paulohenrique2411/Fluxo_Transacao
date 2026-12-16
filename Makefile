@@ -40,7 +40,7 @@ coverage: run
     # sed -i 's/version="gcovr [0-9.]*"/version="1"/' coverage.xml
 
 sonar:
-	sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="31f82343c6029d79b062d57a4f459cd55827e581" -Dsonar.cfamily.compile-commands=bw-output/compile_commands.json -Dsonar.coverageReportPaths=coverage.xml
+	sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="$$SONAR_TOKEN" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="31f82343c6029d79b062d57a4f459cd55827e581" -Dsonar.cfamily.compile-commands=bw-output/compile_commands.json -Dsonar.coverageReportPaths=coverage.xml
 
 .PHONY: clean
 clean:

@@ -3,3 +3,8 @@
 build/
 .scannerwork/
 bw-output/
+*.db
+*.log
+main-arq/main
+runTests
+coverage.*
