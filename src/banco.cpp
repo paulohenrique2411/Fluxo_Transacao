@@ -110,7 +110,7 @@ bool banco::abrir_conta(const string& nome,const string& cpf,const string& senha
     cout << "Nome cadastrado: " << nome << endl;
     cout << "CPF cadastrado: " << cpf << endl;
     cout << "ID conta: " << id_conta << endl;
-    Logger::getInstance().log(LogLevel::INFO, "Criacao de conta realizada com sucesso conta: " + id_conta + " Nome: " + nome + " CPF: " + cpf);
+    Logger::getInstance().log(LogLevel::INFO, "Criacao de conta realizada com sucesso conta: " + id_conta);
     db.addDadosCont(id_conta, nome, cpf, contas[id_conta]->get_saldo(), hash_senha);
     return true;
 }
@@ -203,7 +203,7 @@ void banco::closedb()
 
 bool banco::consulta_contas(const string& cpf, vector<string> &lista)
 {
-    Logger::getInstance().log(LogLevel::INFO, "Chamada para consultar contas disponiveis com CPF: " + cpf);
+    Logger::getInstance().log(LogLevel::INFO, "Chamada para consultar contas disponiveis com CPF");
     if (clients.count(cpf) > 0)
     {   
         Logger::getInstance().log(LogLevel::INFO, "CPF consultado contem conta bancaria cadastrada");
@@ -223,11 +223,19 @@ bool banco::depositar(const string& id_conta, long long valor)
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou consultar o historico de uma conta invalida conta: " + id_conta);
         return false;
     }
-    contas[id_conta]->creditar(valor);
+    if(!contas[id_conta]->creditar(valor)){
+        cout << "Não foi possivel realizar o deposito na conta " + id_conta + ".\n";
+        Logger::getInstance().log(LogLevel::WARNING, "Não foi possivel creditar o valor na conta do usuário: " + id_conta);
+        return false;
+    }
+    
+    if(!db.movimentacaoAtomica(id_conta,contas[id_conta]->get_saldo(), db.getTIPO_DEPOSITO(), valor)){
+        contas[id_conta]->debitar(valor);
+        cout << "Não foi possivel realizar o deposito na conta " + id_conta + ".\n";
+        Logger::getInstance().log(LogLevel::ERROR, "Movimentacao atomica falhou e nao foi possivel depositar.");
+        return false;
+    }
     contas[id_conta]->add_historico(valor, db.getTIPO_DEPOSITO(), db.getData(), id_conta, "");
-    db.transferencia(id_conta, contas[id_conta]->get_saldo());
-    db.addDadosHis(db.getTIPO_DEPOSITO(), db.getData(), id_conta, "", valor);
-
     cout << "Valor depositado com sucesso!";
     Logger::getInstance().log(LogLevel::INFO, "Usuario realizou o deposito na conta: " + id_conta + " no valor de R$" + to_string(valor));
     return true;
@@ -243,10 +251,20 @@ bool banco::sacar(const string& id_conta, long long valor)
         return false;
     }
 
-    contas[id_conta]->debitar(valor);
+    if(!contas[id_conta]->debitar(valor)){
+        cout << "Não foi possivel realizar o saque na conta " + id_conta + ".\n";
+        Logger::getInstance().log(LogLevel::WARNING, "Não foi possivel realizar o saque do valor na conta do usuário: " + id_conta);
+        return false;
+    }
+    
+
+    if(!db.movimentacaoAtomica(id_conta,contas[id_conta]->get_saldo() , db.getTIPO_SAQUE(), valor)){
+        contas[id_conta]->creditar(valor);
+        cout << "Não foi possivel realizar o saque na conta " + id_conta + ".\n";
+        Logger::getInstance().log(LogLevel::ERROR, "Movimentacao atomica falhou e nao foi possivel saque.");
+        return false;
+    }
     contas[id_conta]->add_historico(valor, db.getTIPO_SAQUE(), db.getData(), id_conta, "");
-    db.transferencia(id_conta, contas[id_conta]->get_saldo());
-    db.addDadosHis(db.getTIPO_SAQUE(), db.getData(), id_conta, "", valor);
     cout << "Saque realizado com sucesso!!\n";
     cout << "Obrigado por usar nosso banco <3";
     Logger::getInstance().log(LogLevel::INFO, "Usuario da conta: " + id_conta + " realizou o saque no valor de R$" + to_string(valor));
@@ -272,6 +290,7 @@ bool banco::excluir_conta(const std::string& id_conta)
     else
     {
         Logger::getInstance().log(LogLevel::WARNING, "Não foi possivel deletar a conta: " + id_conta + " do usuario:" + clients[contas[id_conta]->getIdconta()]->getNome());
+        return false;
     }
 
     cout << "Exclusao da conta: " << id_conta << " realizado com sucesso!\n";

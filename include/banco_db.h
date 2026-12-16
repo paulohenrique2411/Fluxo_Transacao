@@ -54,6 +54,8 @@ public:
 
     bool dropContaAtomica(const std::string& id_conta);
 
+    bool movimentacaoAtomica(const std::string& id_conta, long long novo_saldo, const std::string& tipo, long long valor);
+
     std::string getData() const;
 
 };
