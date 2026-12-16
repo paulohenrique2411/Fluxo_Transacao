@@ -122,7 +122,7 @@ bool interfaceUsuario::fluxoDeLogin(string& aux)
         {
             banco_ref_.travaConta(aux);
             aux = "";
-            break;
+            return false;
         }
     }
     return true;

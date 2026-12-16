@@ -123,7 +123,6 @@ bool banco::realizar_transferencia(const string& id_origem,const string&  id_des
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou realizar a transferencia para a mesma conta");
         return false;
     }
-    cout << "OR" << id_origem << "DS" << id_destino << endl;
     scoped_lock<mutex> lock(mtx_contas);
 
     if (!(contas.count(id_origem)))
@@ -142,23 +141,29 @@ bool banco::realizar_transferencia(const string& id_origem,const string&  id_des
     if (contas[id_origem]->debitar(valor))
     {
         contas[id_destino]->creditar(valor);
-
-        cout << "Transação realizada!!! \n";
-        Logger::getInstance().log(LogLevel::INFO, "usuario realizou uma transacao da conta: " + id_origem + " para a conta: " + id_destino + " no valor de: R$" + to_string(valor));
     }
     else
     {
-        cout << "Saldo insuficiente!!";
+        cout << "Saldo insuficiente!!\n";
         Logger::getInstance().log(LogLevel::INFO, "Usuario da conta" + id_origem +
                                                       " não tinha saldo o suficiente para realizar a transferencia de R$" + to_string(valor));
+        return false;
+    }
+
+    if(!db.transferenciaAtomica(id_origem, contas[id_origem]->get_saldo(), id_destino, contas[id_destino]->get_saldo(), valor)){
+        contas[id_origem]->creditar(valor);
+        contas[id_destino]->debitar(valor);
+        Logger::getInstance().log(LogLevel::ERROR, "Não foi possivel realizar a transação do usuário.");
+        cout << "Não foi possivel realizar a transação, tente novamente mais tarde.\n";
         return false;
     }
 
     contas[id_origem]->add_historico(valor, db.getTIPO_ENVIO(), db.getData(), id_origem, id_destino);
     contas[id_destino]->add_historico(valor, db.getTIPO_RECEBIDO(), db.getData(), id_origem, id_destino);
 
-    db.transferenciaAtomica(id_origem, contas[id_origem]->get_saldo(), id_destino, contas[id_destino]->get_saldo(), valor);
-    Logger::getInstance().log(LogLevel::INFO, "Transferencia da conta: " + id_origem + " para a conta: " + id_destino + " com o valor: R$" + to_string(valor) + " realizado com sucesso.");
+    cout << "Transação realizada!!! \n";
+    Logger::getInstance().log(LogLevel::INFO, "usuario realizou uma transacao da conta: " + id_origem + " para a conta: " + id_destino + " no valor de: R$" + to_string(valor));
+
     return true;
 }
 
