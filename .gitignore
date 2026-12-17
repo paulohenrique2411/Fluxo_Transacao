@@ -3,3 +3,8 @@
 build/
 .scannerwork/
 bw-output/
+*.db
+*.log
+/fluxo_transacao
+runTests
+coverage.*

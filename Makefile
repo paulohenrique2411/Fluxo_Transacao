@@ -11,7 +11,7 @@ COMMON_SOURCES = $(wildcard ./src/*.cpp)
 OBJECTS = $(patsubst ./src/%.cpp,./build/obj/%.o,$(COMMON_SOURCES)) \
                  $(patsubst %.cpp,./build/obj/%.o,$(TEST_SOURCES))
 
-.PHONY: all run build coverage sonar clean
+.PHONY: all app run test build coverage sonar clean
 
 all: $(TEST_EXECUTABLE)
 
@@ -27,21 +27,29 @@ $(TEST_EXECUTABLE): $(OBJECTS)
 	@mkdir -p ./build/obj
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-run: all
+app: fluxo_transacao
+
+fluxo_transacao: main-arq/main.cpp $(COMMON_SOURCES)
+	$(CXX) -std=c++17 -Wall -g -I$(PWD)/include $^ -o $@ -lsqlite3 -lsodium
+
+run: app
+	./fluxo_transacao
+
+test: all
 	./$(TEST_EXECUTABLE)
 
 build:
 	build-wrapper/build-wrapper-linux-x86-64 --out-dir bw-output make all
 
 
-coverage: run
+coverage: test
 	rm -f coverage.xml
 	gcovr --sonarqube -r $(PWD) -o coverage.xml
     # sed -i 's/version="gcovr [0-9.]*"/version="1"/' coverage.xml
 
 sonar:
-	sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="31f82343c6029d79b062d57a4f459cd55827e581" -Dsonar.cfamily.compile-commands=bw-output/compile_commands.json -Dsonar.coverageReportPaths=coverage.xml
+	sonar-scanner/bin/sonar-scanner -Dsonar.projectKey="projetos333529_fluxo_transacao" -Dsonar.organization="projetos333529" -Dsonar.host.url="https://sonarcloud.io" -Dsonar.token="$$SONAR_TOKEN" -Dsonar.cfamily.compile-commands=bw-output/compile_commands.json -Dsonar.coverageReportPaths=coverage.xml
 
 .PHONY: clean
 clean:
-	rm -rf ./build $(TEST_EXECUTABLE) coverage.* *.o
+	rm -rf ./build fluxo_transacao $(TEST_EXECUTABLE) coverage.* *.o

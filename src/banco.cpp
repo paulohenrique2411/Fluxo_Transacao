@@ -2,9 +2,8 @@
 #include "Logger.h"
 using namespace std;
 
-banco::banco()
+banco::banco(const std::string& caminho): db(caminho)
 {
-    
     db.extracaoDados(contas, clients);
 }
 
@@ -110,7 +109,7 @@ bool banco::abrir_conta(const string& nome,const string& cpf,const string& senha
     cout << "Nome cadastrado: " << nome << endl;
     cout << "CPF cadastrado: " << cpf << endl;
     cout << "ID conta: " << id_conta << endl;
-    Logger::getInstance().log(LogLevel::INFO, "Criacao de conta realizada com sucesso conta: " + id_conta + " Nome: " + nome + " CPF: " + cpf);
+    Logger::getInstance().log(LogLevel::INFO, "Criacao de conta realizada com sucesso conta: " + id_conta);
     db.addDadosCont(id_conta, nome, cpf, contas[id_conta]->get_saldo(), hash_senha);
     return true;
 }
@@ -123,7 +122,6 @@ bool banco::realizar_transferencia(const string& id_origem,const string&  id_des
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou realizar a transferencia para a mesma conta");
         return false;
     }
-    cout << "OR" << id_origem << "DS" << id_destino << endl;
     scoped_lock<mutex> lock(mtx_contas);
 
     if (!(contas.count(id_origem)))
@@ -134,7 +132,7 @@ bool banco::realizar_transferencia(const string& id_origem,const string&  id_des
     }
     if (!(contas.count(id_destino)))
     {
-        cout << "A Conta " +  id_destino +" destino não existe, tente novamente com uma conta valida.\n";
+        cout << "A conta " +  id_destino +" destino não existe, tente novamente com uma conta valida.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou realizar a transferencia para uma conta invalida");
         return false;
     }
@@ -142,23 +140,29 @@ bool banco::realizar_transferencia(const string& id_origem,const string&  id_des
     if (contas[id_origem]->debitar(valor))
     {
         contas[id_destino]->creditar(valor);
-
-        cout << "Transação realizada!!! \n";
-        Logger::getInstance().log(LogLevel::INFO, "usuario realizou uma transacao da conta: " + id_origem + " para a conta: " + id_destino + " no valor de: R$" + to_string(valor));
     }
     else
     {
-        cout << "Saldo insuficiente!!";
+        cout << "Saldo insuficiente!!\n";
         Logger::getInstance().log(LogLevel::INFO, "Usuario da conta" + id_origem +
                                                       " não tinha saldo o suficiente para realizar a transferencia de R$" + to_string(valor));
+        return false;
+    }
+
+    if(!db.transferenciaAtomica(id_origem, contas[id_origem]->get_saldo(), id_destino, contas[id_destino]->get_saldo(), valor)){
+        contas[id_origem]->creditar(valor);
+        contas[id_destino]->debitar(valor);
+        Logger::getInstance().log(LogLevel::ERROR, "Não foi possivel realizar a transação do usuário.");
+        cout << "Não foi possivel realizar a transação, tente novamente mais tarde.\n";
         return false;
     }
 
     contas[id_origem]->add_historico(valor, db.getTIPO_ENVIO(), db.getData(), id_origem, id_destino);
     contas[id_destino]->add_historico(valor, db.getTIPO_RECEBIDO(), db.getData(), id_origem, id_destino);
 
-    db.transferenciaAtomica(id_origem, contas[id_origem]->get_saldo(), id_destino, contas[id_destino]->get_saldo(), valor);
-    Logger::getInstance().log(LogLevel::INFO, "Transferencia da conta: " + id_origem + " para a conta: " + id_destino + " com o valor: R$" + to_string(valor) + " realizado com sucesso.");
+    cout << "Transação realizada!!! \n";
+    Logger::getInstance().log(LogLevel::INFO, "usuario realizou uma transacao da conta: " + id_origem + " para a conta: " + id_destino + " no valor de: R$" + to_string(valor));
+
     return true;
 }
 
@@ -198,7 +202,7 @@ void banco::closedb()
 
 bool banco::consulta_contas(const string& cpf, vector<string> &lista)
 {
-    Logger::getInstance().log(LogLevel::INFO, "Chamada para consultar contas disponiveis com CPF: " + cpf);
+    Logger::getInstance().log(LogLevel::INFO, "Chamada para consultar contas disponiveis com CPF");
     if (clients.count(cpf) > 0)
     {   
         Logger::getInstance().log(LogLevel::INFO, "CPF consultado contem conta bancaria cadastrada");
@@ -218,11 +222,19 @@ bool banco::depositar(const string& id_conta, long long valor)
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou consultar o historico de uma conta invalida conta: " + id_conta);
         return false;
     }
-    contas[id_conta]->creditar(valor);
+    if(!contas[id_conta]->creditar(valor)){
+        cout << "Não foi possivel realizar o deposito na conta " + id_conta + ".\n";
+        Logger::getInstance().log(LogLevel::WARNING, "Não foi possivel creditar o valor na conta do usuário: " + id_conta);
+        return false;
+    }
+    
+    if(!db.movimentacaoAtomica(id_conta,contas[id_conta]->get_saldo(), db.getTIPO_DEPOSITO(), valor)){
+        contas[id_conta]->debitar(valor);
+        cout << "Não foi possivel realizar o deposito na conta " + id_conta + ".\n";
+        Logger::getInstance().log(LogLevel::ERROR, "Movimentacao atomica falhou e nao foi possivel depositar.");
+        return false;
+    }
     contas[id_conta]->add_historico(valor, db.getTIPO_DEPOSITO(), db.getData(), id_conta, "");
-    db.transferencia(id_conta, contas[id_conta]->get_saldo());
-    db.addDadosHis(db.getTIPO_DEPOSITO(), db.getData(), id_conta, "", valor);
-
     cout << "Valor depositado com sucesso!";
     Logger::getInstance().log(LogLevel::INFO, "Usuario realizou o deposito na conta: " + id_conta + " no valor de R$" + to_string(valor));
     return true;
@@ -238,10 +250,20 @@ bool banco::sacar(const string& id_conta, long long valor)
         return false;
     }
 
-    contas[id_conta]->debitar(valor);
+    if(!contas[id_conta]->debitar(valor)){
+        cout << "Não foi possivel realizar o saque na conta " + id_conta + ".\n";
+        Logger::getInstance().log(LogLevel::WARNING, "Não foi possivel realizar o saque do valor na conta do usuário: " + id_conta);
+        return false;
+    }
+    
+
+    if(!db.movimentacaoAtomica(id_conta,contas[id_conta]->get_saldo() , db.getTIPO_SAQUE(), valor)){
+        contas[id_conta]->creditar(valor);
+        cout << "Não foi possivel realizar o saque na conta " + id_conta + ".\n";
+        Logger::getInstance().log(LogLevel::ERROR, "Movimentacao atomica falhou e nao foi possivel saque.");
+        return false;
+    }
     contas[id_conta]->add_historico(valor, db.getTIPO_SAQUE(), db.getData(), id_conta, "");
-    db.transferencia(id_conta, contas[id_conta]->get_saldo());
-    db.addDadosHis(db.getTIPO_SAQUE(), db.getData(), id_conta, "", valor);
     cout << "Saque realizado com sucesso!!\n";
     cout << "Obrigado por usar nosso banco <3";
     Logger::getInstance().log(LogLevel::INFO, "Usuario da conta: " + id_conta + " realizou o saque no valor de R$" + to_string(valor));
@@ -267,6 +289,7 @@ bool banco::excluir_conta(const std::string& id_conta)
     else
     {
         Logger::getInstance().log(LogLevel::WARNING, "Não foi possivel deletar a conta: " + id_conta + " do usuario:" + clients[contas[id_conta]->getIdconta()]->getNome());
+        return false;
     }
 
     cout << "Exclusao da conta: " << id_conta << " realizado com sucesso!\n";

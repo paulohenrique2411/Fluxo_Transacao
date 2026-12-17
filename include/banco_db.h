@@ -22,7 +22,7 @@ private:
     std::string erro;
 public:
 
-    explicit banco_db();
+    explicit banco_db(const std::string& caminho);
 
     void finaliza();
 
@@ -53,6 +53,8 @@ public:
     bool transferenciaAtomica(const std::string& id_origem, long long valor_origem,const std::string& id_destino, long long valor_destino, long long valor_transacao);
 
     bool dropContaAtomica(const std::string& id_conta);
+
+    bool movimentacaoAtomica(const std::string& id_conta, long long novo_saldo, const std::string& tipo, long long valor);
 
     std::string getData() const;
 

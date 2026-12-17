@@ -52,7 +52,6 @@ void contabancaria::nova_conta(std::string_view id_cont,std::string_view cpf)
 {
     id_conta = cpf;
     numero_conta = id_cont;
-    saldo_em_centavos.fetch_add(10);
 }
 
 void contabancaria::addConta(std::string_view id_cont, std::string_view cpf, long long saldo)

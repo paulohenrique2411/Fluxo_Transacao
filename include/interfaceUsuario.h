@@ -18,6 +18,7 @@ private:
     void processarDeposiar();
     void processarSacar();
     void processarExcluirConta();
+    long long lerValor();
     banco& banco_ref_;
     validador validador_;
 

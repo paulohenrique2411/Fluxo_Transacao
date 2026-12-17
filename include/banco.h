@@ -31,7 +31,7 @@ private:
     validador vd;
 
 public:
-    explicit banco();
+    explicit banco(const std::string& caminho = "meu_banco.db");
     ~banco();
     bool login(const std::string& id_conta,const std::string& senha);
     bool abrir_conta(const std::string& nome,const std::string& cpf,const std::string& senha);

@@ -2,10 +2,10 @@
 #include "Logger.h"
 using namespace std;
 
-banco_db::banco_db()
+banco_db::banco_db(const std::string& caminho)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada iniciador do banco de dados ");
-    int rc = sqlite3_open("meu_banco.db", &db);
+    int rc = sqlite3_open(caminho.c_str(), &db);
     if (rc)
     {
         erro = sqlite3_errmsg(db);
@@ -84,6 +84,7 @@ bool banco_db::addDadosHis(const string& tipo,const string& data_hora,const stri
         sqlite3_finalize(stmt);
         return false;
     }
+    sqlite3_finalize(stmt);
     Logger::getInstance().log(LogLevel::INFO, "Dados adicionados a Tabela Historico no banco de dados realizada com sucesso ");
     return true;
 }
@@ -151,10 +152,6 @@ bool banco_db::extracaoDados(std::unordered_map<std::string, std::shared_ptr<con
         auto cpf = (const char *)sqlite3_column_text(stmt, 2);
         auto id_conta = (const char *)sqlite3_column_text(stmt, 0);
         long long valor = sqlite3_column_int64(stmt, 3);
-
-        cout << "NOME:" << nome << endl;
-        cout << "CPF:" << cpf << endl;
-        cout << "ID_CONTA:" << id_conta << endl;
 
         contas.try_emplace(id_conta, make_shared<contabancaria>());
         contas[id_conta]->addConta(id_conta, cpf, valor);
@@ -343,7 +340,7 @@ bool banco_db::alteraNome(const string& cpf,const string& nome)
     }
 
     sqlite3_finalize(stmt);
-    Logger::getInstance().log(LogLevel::INFO, "Nome do usuario do CPF "+ cpf + " foi alterado com sucesso no banco de dados");
+    Logger::getInstance().log(LogLevel::INFO, "Nome do usuario foi alterado com sucesso no banco de dados");
 
     return true;
 }
@@ -540,6 +537,31 @@ bool banco_db::dropContaAtomica(const std::string& id_conta)
             sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
             return false;
         }
+}
+
+bool banco_db::movimentacaoAtomica(const std::string& id_conta, long long novo_saldo, const std::string& tipo, long long valor){
+
+     Logger::getInstance().log(LogLevel::INFO, "Chamada movimentacao Atomica no banco de dados ");
+    sqlite3_exec(db, "BEGIN TRANSACTION;", nullptr, nullptr, nullptr);
+    
+    bool sucesso1 = transferencia(id_conta, novo_saldo);
+    bool sucesso2 = addDadosHis(tipo, getData(), id_conta, "", valor);
+
+    if (sucesso1 && sucesso2)
+    {
+        Logger::getInstance().log(LogLevel::INFO, "movimentacao atomica da conta " + id_conta + "realizada com sucesso. ");
+        sqlite3_exec(db, "COMMIT;", nullptr, nullptr, nullptr);
+        return true;
+    }
+    else
+    {
+        erro = sqlite3_errmsg(db);
+        Logger::getInstance().log(LogLevel::INFO, "Nao foi possivel realizar a movimentacao atomica da conta " + id_conta + "no banco de dados ERRO SQL:" + erro );
+        sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
+        return false;
+    }
+
+
 }
 
 string banco_db::getData() const
