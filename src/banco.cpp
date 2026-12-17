@@ -133,7 +133,7 @@ bool banco::realizar_transferencia(const string& id_origem,const string&  id_des
     }
     if (!(contas.count(id_destino)))
     {
-        cout << "A Conta " +  id_destino +" destino não existe, tente novamente com uma conta valida.\n";
+        cout << "A conta " +  id_destino +" destino não existe, tente novamente com uma conta valida.\n";
         Logger::getInstance().log(LogLevel::WARNING, "Usuario tentou realizar a transferencia para uma conta invalida");
         return false;
     }
