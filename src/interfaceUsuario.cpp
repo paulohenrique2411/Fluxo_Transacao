@@ -163,8 +163,9 @@ void interfaceUsuario::processarAberturaConta()
     {
         cout << "Você já tem uma conta conosco, deseja criar outra?  S/N ";
         cin >> opc;
-        if (tolower(opc[0]) == 's' && !banco_ref_.verificaNome(cpf, &nome))
+        if (tolower(opc[0]) == 's' )
         {
+            if(!banco_ref_.verificaNome(cpf, &nome)){
                 cout << "Seu CPF esta cadastrado com outro nome: " << nome << endl;
                 cout << "Deseja alterar ou usar o Nome cadastrado? \n";
                 cout << "1 - Alterar \n";
@@ -180,6 +181,8 @@ void interfaceUsuario::processarAberturaConta()
                 {
                     banco_ref_.alteraNome(cpf, nome);
                 }
+            }
+                
             
         }
         else
@@ -200,7 +203,6 @@ void interfaceUsuario::processarAberturaConta()
         if (senha != senha2)
         {
             cout << "As senhas são diferentes digite novamente. \n";
-            break;
         }
     }
 
