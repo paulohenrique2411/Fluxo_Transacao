@@ -2,9 +2,8 @@
 #include "Logger.h"
 using namespace std;
 
-banco::banco()
+banco::banco(const std::string& caminho): db(caminho)
 {
-    
     db.extracaoDados(contas, clients);
 }
 

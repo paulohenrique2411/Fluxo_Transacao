@@ -2,10 +2,10 @@
 #include "Logger.h"
 using namespace std;
 
-banco_db::banco_db()
+banco_db::banco_db(const std::string& caminho)
 {
     Logger::getInstance().log(LogLevel::INFO, "Chamada iniciador do banco de dados ");
-    int rc = sqlite3_open("meu_banco.db", &db);
+    int rc = sqlite3_open(caminho.c_str(), &db);
     if (rc)
     {
         erro = sqlite3_errmsg(db);

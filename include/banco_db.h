@@ -22,7 +22,7 @@ private:
     std::string erro;
 public:
 
-    explicit banco_db();
+    explicit banco_db(const std::string& caminho);
 
     void finaliza();
 
