@@ -321,6 +321,7 @@ bool banco::verificaNome(const string& cpf, string *nome)
     {
         return true;
     }
+    *nome = clients[cpf]->getNome();
     return false;
 }
 

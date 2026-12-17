@@ -165,6 +165,7 @@ void interfaceUsuario::processarAberturaConta()
         cin >> opc;
         if (tolower(opc[0]) == 's' )
         {
+            string nomeDigitado = nome;
             if(!banco_ref_.verificaNome(cpf, &nome)){
                 cout << "Seu CPF esta cadastrado com outro nome: " << nome << endl;
                 cout << "Deseja alterar ou usar o Nome cadastrado? \n";
@@ -179,6 +180,7 @@ void interfaceUsuario::processarAberturaConta()
                 }
                 if (opc[0] == '1')
                 {
+                    nome = nomeDigitado;
                     banco_ref_.alteraNome(cpf, nome);
                 }
             }
